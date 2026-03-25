@@ -72,6 +72,11 @@
     </section>
 
     <section class="notice-grid-wrap mt-3 px-2 px-md-0">
+      <div class="notice-grid-header">
+        <h3>Important Notices</h3>
+        <p>Department alerts, circulars, and urgent announcements</p>
+      </div>
+
       <ng-container *ngIf="noticesData1.length; else noImportantNotices">
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">
           <div class="col" *ngFor="let card1 of noticesData1">
