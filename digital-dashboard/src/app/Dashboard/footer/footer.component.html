@@ -1,0 +1,151 @@
+<div class="footer">
+  <app-spinner [show]="showSpinner"></app-spinner>
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-lg-4 col-sm-12">
+        <img src="assets/logo3.png" alt="" width="200px" class="logo">
+        <p class="footer-data">
+
+          In this innovative project, the implementation of a digital board revolutionizes the way we disseminate
+          information and communicate within the community. Unlike traditional notice boards, the digital board
+          seamlessly integrates technology to offer a dynamic and interactive platform for sharing notices. Users can
+          easily create, update, and display notices in a digital format, eliminating the need for physical posters or
+          printed materials.
+        </p>
+      </div>
+
+      <div class="col-lg-4 col-sm-12 me-0" style="background-color: #f0f0f0 !important;">
+
+        <div class="theme">
+          <h2 class="fw-bold text-blue fs-4">Our Project</h2>
+          <div class="container">
+            <div class="row">
+              <div class="col little-img">
+                <img src="assets/itegvector.png" class="img-fluid ">
+              </div>
+              <div class="col little-img">
+                <img src="assets/chess.png" class="img-fluid ">
+              </div>
+              <div class="col little-img">
+                <img src="assets/event.png" class="img-fluid ">
+              </div>
+            </div>
+            <div class="row ">
+              <div class="col little-img">
+                <img src="assets/megvector.png" class="img-fluid ">
+              </div>
+
+              <div class="col little-img">
+                <img src="assets/Guest.png" class="img-fluid ">
+              </div>
+              <div class="col little-img">
+                <img src="assets/account2.png" class="img-fluid ">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-sm-12">
+        <div class="notification">
+          <h3 class="fw-bold text-blue fs-4">
+            Register Here To Get Notification On Your Email</h3>
+          <!-- <h4 class="allow-notification">Do you want to see notification on your email</h4> -->
+          <form [formGroup]="userForm">
+            <div class="form-group">
+              <label for="username"> Enter Your Name <span class="text-danger"
+                  style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+              <input type="text" id="username" formControlName="username" class="form-control"
+                placeholder="Enter Name" />
+              <div *ngIf="userForm.get('username').hasError('required') && submitted" class="text-danger"  style="font-size: 15px;">
+                Name is required!
+              </div>
+              <div *ngIf="userForm.get('username').hasError('onlySpaces') && userForm.get('username').value.trim() === ''" class="text-danger" style="font-size: 15px; ">
+                Name cannot consist only of spaces!
+              </div>
+              
+              <div *ngIf="userForm.get('username').hasError('minlength') && userForm.get('username').value.trim().length > 0 && userForm.get('username').value.trim().length <= 3" class="text-danger" style="font-size: 15px;">
+                Name must be more than 3 characters!
+              </div>              
+              <div *ngIf="userForm.get('username').hasError('maxlength')" class="text-danger" style="font-size: 15px;">
+                Name cannot exceed 30 characters!
+              </div>
+            </div>
+
+            <br>
+
+
+            <div class="form-group">
+              <label for="email">Enter Your Email <span class="text-danger"
+                  style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+              <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter Email" />
+              <ng-container *ngIf="submitted">
+                <div *ngIf="userForm.get('email').hasError('required'); else validEmailFormat" class="text-danger"  style="font-size: 15px;">
+                  Email is required!
+                </div>
+                
+                <ng-template #validEmailFormat>
+                  <div *ngIf="userForm.get('email').hasError('emailFormat')" class="text-danger" style="font-size: 15px;">
+                    Please enter a valid email address
+                  </div>
+            
+                  <div *ngIf="userForm.get('email').hasError('invalidEmailDomain')" class="text-danger" style="font-size: 15px;">
+                     with the domain 'ssism.org'.
+                  </div>
+                </ng-template>
+              </ng-container>
+              <!-- <div *ngIf="userForm.get('email').hasError('invalidEmailDomain') " class="text-danger">
+                  Please enter a valid email address with the domain 'ssism.org'.
+                </div> -->
+              <!-- <div *ngIf="isValidEmailDomain()" class="green">
+                  The email has the 'ssism.org' domain.
+                
+                </div> -->
+            </div>
+            
+            
+            <br>
+            <div class="form-group">
+              <label for="departmentName" class="form-label"> Select Department <span class="text-danger" style="font-size: 1.4em; position: relative; top: 4px;">*</span></label>
+              <select class="form-select depts" aria-label="Default select example" id="departmentName" 
+                formControlName="departmentName" >
+                <option value="" [selected]="true" disabled  style="display: none;"  class="pd"
+                >Select Department
+                    </option>
+                <option value="Iteg">ITEG</option>
+                <option value="Meg">MEG</option>
+                <option value="Beg">BEG</option>
+                <option value="Accounts">Accounts</option>
+                <option value="All">All</option>
+              </select>
+
+              <div *ngIf="
+              submitted &&
+              userForm.get('departmentName').hasError('required') &&
+              userForm.get('departmentName').touched
+            " class="text-danger" style="font-size: 15px; position: relative; top: 6px; left:4px">
+            Department is required!
+          </div>
+            </div>
+              <!-- <label    for="department">Select Department <span class="text-danger"
+                  style="font-size: 1.4em; position: relative; top: 4px;" >*</span></label><br>
+
+                  <select id="department" formControlName="department" class="depts"   > 
+                    <option value="" [selected]="true" disabled  style="display: none;" class="pd ">Select Department
+                    </option>
+                    <option *ngFor="let dept of departments" [value]="dept.value" class="p-5" >{{ dept.label }}</option> 
+                  </select>
+                  <div *ngIf="submitted && userForm.get('department').hasError('required')" class="text-danger"  style="font-size: 15px;">
+                    Department is required!
+                  </div>
+            </div> -->
+
+            <button class="  notice rounded-2 p-2 text-center fw-bold w-25  border-0 mt-4  submit_button" (click)="submit()"
+              type="button">Submit</button>
+
+          </form>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

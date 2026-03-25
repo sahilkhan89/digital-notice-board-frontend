@@ -1,0 +1,41 @@
+
+<div class="container-md ">
+    <h1>Create Notice</h1>
+ <form [formGroup]="templateForm" class="text-start">
+    <div *ngFor="let field of fieldInfo">
+        <label>{{ field.label }}:</label> <span style="color: red;">*</span><br>{{field.type}}
+    <ng-container *ngIf="field.type === 'text' || field.type === 'date' ||field.type === 'tel'">
+        <input type="{{field.type}}"
+       [formControlName]="field.key" 
+       placeholder="Enter {{ field.label }}"/>
+      </ng-container>
+      <ng-container *ngIf="field.type ==='textarea'">
+        <textarea name="" id="" cols="30" rows="10" [formControlName]="field.key"></textarea>
+      </ng-container>
+      <ng-container *ngIf="field.type ==='ckeditor'">
+        <ckeditor  
+        *ngIf="field.type ==='ckeditor'" 
+        [formControlName]="field.key"
+          [editor]="Editor" >
+      </ckeditor>
+      </ng-container>
+        <div  class="req"  style="color: red;"  
+        *ngIf ="submitted && templateForm.get(field.key)?.hasError('required')"> 
+        {{field.label}} is required</div>
+    </div>
+    
+<div>
+  <ckeditor [editor]="Editor" data="<p>Hello, world!</p>"></ckeditor>
+</div>
+
+<!-- <ckeditor [editor]="Editor" data="<p>Hello, world!</p>"></ckeditor> -->
+    <!-- <div class="btnn">
+        <button>Back</button>
+        <button (click) ="submitForm()">Next</button>
+    </div>
+       -->
+  </form> 
+</div>
+
+   
+

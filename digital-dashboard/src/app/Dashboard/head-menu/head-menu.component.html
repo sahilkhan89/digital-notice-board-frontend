@@ -1,0 +1,155 @@
+<div class="container-fluid">
+  <ng-template #content let-offcanvas>
+    <div class="offcanvas-header">
+      <button
+        type="button"
+        class="btn-close text-dark rounded-circle"
+        style="width: 10px; height:10px"
+        aria-label="Close"
+        (click)="offcanvas.dismiss('Cross click')"
+      >
+        <img src="assets\icons\close.png" alt="" width="10px" />
+      </button>
+    </div>
+    <div class="offcanvas-body">
+      <div  class="d-flex flex-column pb-5 menubar px-3">
+        <div
+          ngbNav
+          #nav="ngbNav"
+          [(activeId)]="active"
+          class="nav-pills flex-column"
+          orientation="vertical"
+        >
+         
+        
+        
+          <ng-container ngbNavItem="">
+            <a routerLink="/main"
+              ><button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+                <img
+                  src="assets\icons3\home.png"
+                  alt=""
+                  width="20px"
+                  ngbTooltip="Dashboard"
+                  placement="right"
+                />
+                <span class="ms-2 text-blue">Dashboard</span>
+              </button></a
+            >
+          </ng-container>
+          <br />
+      
+          <ng-container ngbNavItem="">
+            <a routerLink="/all-notice">
+              <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+                <img
+                  src="assets\icons3\postNotice.png"
+                  alt=""
+                  width="20px"
+                  class="rounded-5"
+                  ngbTooltip="All Announcements"
+                  placement="right"
+                />
+                <span class="ms-2 text-blue">All Announcements</span>
+              </button></a
+            >
+          </ng-container>
+          <br />
+          <!-- <ng-container *ngIf="(role === 'SuperAdmin' || role === 'Admin') && (auth.isAuthenticated$ | async)" ngbNavItem="">
+            <a [routerLink]="role === 'SuperAdmin' ? '/selectDepartment' : '/createNotice' + adminDetails?.departmentName">
+              <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+                <img
+                  src="assets\icons3\allAnnoucement.png"
+                  alt=""
+                  class="rounded-5"
+                  width="20px"
+                  ngbTooltip="Post Announcements"
+                  placement="right"
+                /><span class="ms-2 text-blue">Post Announcements</span>
+              </button></a>
+          <br />
+          </ng-container> -->
+          <ng-container *ngIf="(role === 'SuperAdmin' || role === 'Admin') &&  (auth.isAuthenticated$ | async)" ngbNavItem="">
+            <a routerLink='/createNotice'>
+              <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+                <img src="assets\icons3\allAnnoucement.png"
+                 alt=""
+                  class="rounded-5
+                  " width="20px"
+                  ngbTooltip="Post Announcements"
+                   placement="right"
+                    /><span class="ms-2 text-blue">Post Announcements</span>
+              </button></a>
+            <br />
+          </ng-container>
+          
+          <ng-container *ngIf="role === 'SuperAdmin' && (auth.isAuthenticated$ | async)" ngbNavItem="">
+            <a routerLink="/superadmin">
+              <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn ">
+                <img
+                  src="assets\icons3\addAdmin.png"
+                  alt="USER"
+                  class="rounded-5"
+                  width="20px"
+                  ngbTooltip="Add Admin"
+                  placement="right"
+                /><span class="ms-2 text-blue">Add Admin</span>
+              </button></a>
+          <br />
+          </ng-container>
+            
+          <ng-container ngbNavItem="">
+            <a routerLink="/staticboard">
+              <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+                <img
+                  src="assets\icons3\board.png"
+                  alt=""
+                  width="20px"
+                  class="rounded-5"
+                  ngbTooltip="Live Board"
+                  placement="right"
+                />
+                <span class="ms-2 text-blue">Live Board</span>
+              </button></a
+            >
+          </ng-container>
+          <br>
+      
+        
+      
+         
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <nav class="navbar navbar-expand-lg w-100">
+    <!--  -->
+    <div class="container-fluid" >
+      <a routerLink="/landing" class="text-muted">
+           <!-- <fa-icon [icon]="faArrowLeft"></fa-icon> -->
+      <img src="assets/logo3.png" alt="" class="logo" /></a>
+     
+      <button class="btn me-2 ms-5 s-btn" (click)="openScroll(content)" >
+        <img src="assets\menu.png" alt="" width="23px" class="menu"/>
+      </button>
+    
+    <app-dropdown1></app-dropdown1>
+
+    </div>
+  </nav>
+  
+</div>
+<!-- <div ngbDropdown class="profile-data ">
+             
+  <li class="nav-item" ngbDropdown display="dynamic" placement="bottom-end">
+   <a class="nav-link" tabindex="0" ngbDropdownToggle id="navbarDropdown3" role="button">  
+
+      <img src="assets\bell1.png" alt="" width="20px" class="me-2">
+   </a>
+   <div ngbDropdownMenu aria-labelledby="navbarDropdown3" class="dropdown-menu">
+     <h1>hello Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dicta voluptatum excepturi eos neque maiores magni consectetur delectus, a, praesentium, molestiae vero itaque! Dolore tenetur perspiciatis libero, quisquam similique ex est.</h1>
+   </div>
+</li>    
+   
+</div> -->

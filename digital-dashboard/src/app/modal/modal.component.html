@@ -1,0 +1,117 @@
+<div class="modal-header">
+
+
+  <h5 class="modal-title w-100 fw-bold p-3" id="modal-basic-title">Do you want to see notification on your email</h5>
+  <button type="button" class="btn-close rounded-circle" aria-label="Close"
+    (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+
+
+<div class="modal-body px-5 py-4">
+  <form [formGroup]="userForm">
+    <div class="form-group">
+      <label for="username"> Enter Username:</label><br>
+      <input type="text" id="username" formControlName="username" class="form-control" placeholder="Enter Username" />
+      <div *ngIf="userForm.get('username').hasError('required') && submitted" class="text-danger">
+        Username is required!
+      </div>
+    </div>
+
+    <br>
+
+
+    <div class="form-group">
+      <label for="email">Enter Email:</label><br>
+      <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter Email" />
+      <ng-container *ngIf="submitted">
+        <div *ngIf="userForm.get('email').hasError('required'); else validEmailDomain" class="text-danger">
+          Email is required!
+        </div>
+
+        <ng-template #validEmailDomain>
+          <div *ngIf="userForm.get('email').hasError('invalidEmailDomain')" class="text-danger">
+            Please enter a valid email address with the domain 'ssism.org'.
+          </div>
+        </ng-template>
+      </ng-container>
+      <!-- <div *ngIf="userForm.get('email').hasError('invalidEmailDomain') " class="text-danger">
+        Please enter a valid email address with the domain 'ssism.org'.
+      </div> -->
+      <!-- <div *ngIf="isValidEmailDomain()" class="green">
+        The email has the 'ssism.org' domain.
+      
+      </div> -->
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button leftBtn class="  notice rounded-2 p-2 text-center fw-bold w-25  border-0 mt-4 " (click)="closeModal()"
+    type="button">Cancel</button>
+  <button class="  notice rounded-2 p-2 text-center fw-bold w-25  border-0 mt-4 " (click)="submit()"
+    type="button">Ok</button>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+<ng-template #myModal let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title w-75" id="modal-basic-title">Do you want to see notification on your email..</h4>
+		 <button type="button" class="btn-close me-1" aria-label="Close" (click)="activeModal.dismiss('Cross click') "></button> 
+
+	</div>
+	<div class="modal-body">
+	
+      <form [formGroup]="myForm">
+         
+         <label for="username">Enter Username:</label>
+         <input type="text" id="username" formControlName="username" class="form-control mt-1 p-2" placeholder="Enter Username"/>
+         <div *ngIf="myForm.controls['username'].hasError('required')" class="text-danger">
+            Username is required!
+          </div>
+
+         <label for="email">Email Address:</label>
+         <input type="email" id="email" formControlName="email"  [(ngModel)]="email"  class="form-control mt-1 p-2" placeholder="Enter Email "/>
+         <div *ngIf="myForm.get('email').hasError('invalidEmailDomain')" class="text-danger">
+           Please enter a valid email address with the domain 'ssism.org'.
+         </div>
+       </form>
+
+
+       <div *ngIf="isValidEmailDomain()" class="green">
+         The email has the 'ssism.org' domain.
+       </div>
+       <button class="notice rounded-2 p-2 text-center fw-bold w-100 border-0 mt-4" (click)="submit()" type="button">Submit</button>
+				
+	</div>
+	
+</ng-template> -->

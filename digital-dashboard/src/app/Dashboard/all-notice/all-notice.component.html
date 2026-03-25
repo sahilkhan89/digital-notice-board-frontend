@@ -1,0 +1,380 @@
+<div class="main">
+  <div class="row">
+    <div class="col-lg-6 col-md-6 col-sm-12">
+      <div class="btn-group " role="group" aria-label="Basic mixed styles example">
+        <button type="button" class="breadcrumb-item1 border-0"><a routerLink="/main">Dashboard</a></button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+        <button type="button" class="breadcrumb-item1 border-0 active1 ">All Announcements</button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+      </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-12">
+      <div class="row">
+       <div class="col-7 text-end">
+        <form class="search mt-1" role="search">
+          <button id="Filter" class="btn rounded-2 search-filter" (click)="open(content)">Add Filter<img
+             id="imgCross"  src="assets/icons/icons8-cross-30.png" alt="cancel icon" width="20px" class="ms-3 ci" 
+              (click)="clearArray(); stopPropagation($envent)" *ngIf="isFilterApplied"></button>
+            </form>
+       </div>
+       <div class="col-5 ">
+        <form class="search" role="search">
+          <input class="rounded-2" type="text" (input)="search($event)" placeholder="Search" aria-label="Search">
+          <button class=" search-icon" style="cursor: pointer;" (click)="searchValue(searchText)" type="submit">
+            <fa-icon [icon]="faSearch" class="fs-5 search-icon"></fa-icon>
+            </button>
+          <!-- <button class="btn text-light fw-bold rounded-2 ms-2 create-notice"><a routerLink="/selectAnnouncement">Create Notice</a></button> -->
+        </form>
+       </div>
+          
+      
+      </div>
+    </div>
+  </div>
+  <pagination-controls *ngIf="!showNoData" (pageChange)="changePage($event)" id="element"
+  class=" text-end w-100  fs-5 fw-bold"></pagination-controls>
+
+  <div class="row cards-row px-2" [ngClass]="{'cards':showSpinner}">
+    <!-- <app-spinner [show]="showSpinner"></app-spinner> -->
+    <ng-container *ngIf="showSpinner">
+      <ng-container *ngFor="let skelton of skeleton">
+        <div class="col-lg-3 col-md-6 col-sm-12 mt-3">
+          <div class="card p-4">
+            <span class="skeleton-box" style="width:20%;"></span>
+            <span class="skeleton-box mt-3" style="width:83%;"></span>
+            <span class="skeleton-box mt-3" style="width:80%;"></span>
+            <span class="skeleton-box mt-3" style="width:80%;"></span>
+
+            <div class="read-more-hr bottom-hr">
+              <hr>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="skeleton-box mt-3" style="width:40%;"></span>
+                <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+              </div>
+            </div>
+          </div>    
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="showNoData">
+      <div class="container">
+        <div class="image-container">
+          <img src="assets/nodataa.png" alt="Your Image" class="centered-image" />
+        </div>
+      </div>
+    </ng-container>
+    <ng-container>
+      <ng-container *ngFor="let card of noticesData | paginate: { itemsPerPage: 10, currentPage: currentPage,totalItems:totalCount, id:'element'}">
+        <div class="col-lg-3 col-md-6 col-sm-12 mt-3">
+          <div class="card" [ngClass]="!card.description ? 'p-2' : 'px-4 py-0'">
+
+           
+            <div class="card-body">
+              <ng-container *ngIf="card.description;else image">
+                <h5 class="card-title fw-bold mt-1">{{card.noticeTitle | truncate:2}}</h5>
+                <p class="card-text custom_table_ fw-bold" [innerHTML]="convertHtml(card.description, 120)"></p>
+              </ng-container>
+              <ng-template #image>
+                <div class="slider-img" >
+                  <div class="image-container image-contain">
+                    <div class="main-carausel m-auto" >
+                      <ngb-carousel >
+                        <ng-template ngbSlide *ngFor="let base64Image of card.images_url">
+                          <div class="picsum-img-wrapper">
+                            <img [src]="base64Image" alt="Random first slide" class="w-100 h-100 rounded-1" />
+                          </div>
+                        </ng-template>
+                          
+                      </ngb-carousel>
+                    </div>
+                    
+                  </div>
+                  
+                </div>
+               
+      
+              </ng-template>
+            </div>
+             
+            <div class="read-more-hr position-relative w-100" >
+            <hr>
+            <p class="date fw-bold text-secondary">{{card.noticeCreatedDate | timeAgo}}</p>  
+             
+              <div class="item1 position-absolute start-0">
+              <div class="h-data" *ngIf="card.departmentName === 'Iteg'">
+                <p>Department : ITEG</p>
+              </div>
+              <div class="h-data" *ngIf="card.departmentName === 'Meg'">
+                <p>Department : MEG</p>
+              </div>
+              <div class="h-data" *ngIf="card.departmentName === 'Beg'">
+                <p>Department : BEG</p>
+              </div>
+              <div class="h-data" *ngIf="card.departmentName=== 'Accounts'">
+                <p>Department : Accounts</p>
+              </div>
+              <div class="h-data" *ngIf="card.departmentName=== 'All'">
+                <p>Department : Excellence Group</p>
+              </div>
+              </div>
+               
+              <div class="item2 position-absolute end-0">
+            <button class="read-more rounded-pill" (click)="selectItem(card,content1)">Read More</button>
+          </div>
+            </div>
+
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+
+
+</div>
+
+<ng-template #content1 let-modal>
+  <ng-container *ngIf="selectedCard" >
+  <div class="modal-body text-center  m-body"  [style.background-image]="'url(' + backgroundImage + ')'">
+    <div class="head d-flex justify-content-between">
+      <div>
+        <img src="assets/ssismlogo.png" alt="" width="30px">
+        <span class="fw-bold fs-5 ms-2 mt-2" [style.color]="Color">Announcements</span>
+      </div>
+      <button type="button"
+        class="btn-close bg-light text-muted fs-6 me-3  rounded-circle position-absolute top-0 end-0 mt-3 me-2"
+        aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+
+    </div>
+
+    <div class="row">
+         <div class="" [ngClass]="allImages.length>0? (!desc ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12'):'d-none'">
+          <div class="image-container">
+            <div class="main-carausel p-5" data-interval="10000">
+              <ngb-carousel >
+                <ng-template ngbSlide *ngFor="let image of allImages">
+                  
+                 <img [src]="image" alt="" [ngClass]="!desc ? 'increase-img' : 'w-100'">
+                </ng-template>
+             
+          
+              </ngb-carousel>
+            </div>
+          </div>
+          <!-- <div class="btns1">
+          <button (click)="showPrevious()" class="pre fw-bold">Previous</button>
+          <button (click)="showNext()" class="next fw-bold">Next</button>
+        </div> -->
+         </div>
+        <div *ngIf="desc"  [ngClass]="allImages.length>0 ? 'col-6':'col-12'">
+        <div class="back">
+          <div *ngFor="let card of noticesData">
+            <h3 class="fw-bold text-center mt-1 fs-4" [style.color]="Color2" *ngIf="card.noticeId==id">{{card.noticeTitle}}</h3>
+            <p class="fs-5 mt-3 fs-6 fw-bold custom_table_" [style.color]="Color" *ngIf="card.noticeId===id"
+              [innerHTML]="convertHtml1(card.description)"></p>
+          </div>
+
+
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</ng-container>
+</ng-template>
+<!-- // Filtering  Model Code  -->
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title" style="margin-top: 0 ;">Select </h4>
+    <button id="Cross" type="button" class="btn-close" aria-label="Close" (click)="resetAndDismissModal()"
+      (click)="modal.dismiss('Cross click')  " style="border-radius: 50%; margin-top:0;"></button>
+  </div>
+  <div class="modal-body  mf-body">
+    <form [formGroup]="MyForm " class="checkbox-container" style="margin-right:20px;">
+      <h5 style="margin-top: 0;">Department</h5>
+      <div class="checkbox-wrapper-12 form-check">
+        <div class="cbx">
+          <input id="cbx-12" class="form-check-input" type="checkbox" name="checkbox1"
+            formControlName="checkbox1" (change)="handleClick('dept','Iteg',$event)"/>
+          <label for="cbx-12" class="form-check-label"><span style="margin-left:30px;">ITEG</span></label>
+          <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+            <path d="M2 8.36364L6.23077 12L13 2"></path>
+          </svg>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+          <defs>
+            <filter id="goo-12">
+              <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+              <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                result="goo-12"></fecolormatrix>
+              <feblend in="SourceGraphic" in2="goo-12"></feblend>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+      
+      <div class="checkbox-wrapper-12 form-check" style="margin-left: 17px;">
+        <div class="cbx">
+          <input id="cbx-12" class="form-check-input" type="checkbox" formControlName="checkbox2"
+            (change)="handleClick('dept','Meg',$event)"/>
+          <label for="cbx-12" class="form-check-label"><span style="margin-left:30px;">MEG</span></label>
+          <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+            <path d="M2 8.36364L6.23077 12L13 2"></path>
+          </svg>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+          <defs>
+            <filter id="goo-12">
+              <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+              <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                result="goo-12"></fecolormatrix>
+              <feblend in="SourceGraphic" in2="goo-12"></feblend>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+      <div class="checkbox-wrapper-12 form-check" style="margin-left: 17px;">
+        <div class="cbx">
+          <input id="cbx-12" class="form-check-input" type="checkbox"formControlName="checkbox3"
+            (change)="handleClick('dept','Beg',$event)">
+          <label for="cbx-12" class="form-check-label"><span style="margin-left:30px;">BEG</span></label>
+          <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+            <path d="M2 8.36364L6.23077 12L13 2"></path>
+          </svg>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+          <defs>
+            <filter id="goo-12">
+              <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+              <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                result="goo-12"></fecolormatrix>
+              <feblend in="SourceGraphic" in2="goo-12"></feblend>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="checkbox-wrapper-12 form-check " style="margin-right:30px;margin-left: 17px;">
+        <div class="cbx">
+          <input id="cbx-12" class="form-check-input" type="checkbox" formControlName="checkbox4"
+            (change)="handleClick('dept','Accounts',$event)" />
+          <label for="cbx-12" class="form-check-label"><span style="margin-left:30px;">Account</span></label>
+          <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+            <path d="M2 8.36364L6.23077 12L13 2"></path>
+          </svg>
+        </div>
+
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+          <defs>
+            <filter id="goo-12">
+              <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+              <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                result="goo-12"></fecolormatrix>
+              <feblend in="SourceGraphic" in2="goo-12"></feblend>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="row">
+       <div class="col-6">
+          <h5> Excellence Group</h5>
+          <ng-select class="select" [items]="categoryFilter1" bindLabel="label" bindValue="value" deselectOnClick="true"
+            [multiple]="true" (add)="addCategory($event)" (remove)="removeCategory($event,'ngSelect1')"
+            formControlName="ngSelect1"  placeholder="Select Category">
+          </ng-select>
+        </div>
+        
+        <div class="col-6">
+          <h5>Account Group</h5>
+          <ng-select [items]="categoryFilter2" bindLabel="label" bindValue="value" deselectOnClick="true"
+            [multiple]="true" (add)="addCategory($event)" (remove)="removeCategory($event,'ngSelect2')"
+              formControlName="ngSelect2" placeholder="Select Category"
+            >
+          </ng-select>
+        </div>
+      </div>
+    
+        <div class="row">
+          <div class="col">
+            <h5> Select Admin</h5>
+            <ng-select [items]="options" bindLabel="userName" bindValue="email" deselectOnClick="true" [multiple]="true"
+              (add)="addAdmin($event)" (remove)="removeAdmin($event)" placeholder="Select Admin" formControlName="ngSelect3">
+            </ng-select>
+
+          </div>
+        </div>
+        <br>
+        <div class="checkbox-wrapper-12 form-check" style="margin-right:30px;">
+          <div class="cbx">
+            <input id="cbx-12" class="form-check-input" type="checkbox" value="important" formControlName="checkbox5"
+             />
+            <label for="cbx-12" class="form-check-label "><p style="margin-left:30px; width:1000px">All Important Notices.</p></label>
+            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+              <path d="M2 8.36364L6.23077 12L13 2"></path>
+            </svg>
+          </div>
+  
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <defs>
+              <filter id="goo-12">
+                <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+                <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                  result="goo-12"></fecolormatrix>
+                <feblend in="SourceGraphic" in2="goo-12"></feblend>
+              </filter>
+            </defs>
+          </svg>
+        </div>
+      
+ <br><br>
+        <div class="checkbox-wrapper-12 form-check" style="margin-right:20px;" >
+          <div class="cbx">
+            <input id="cbx-12" class="form-check-input" type="checkbox" value="" formControlName="checkbox6" (change)="handleClick('dept','All',$event)" [checked]="isAllCommonNotice" />
+            <label for="cbx-12" class="form-check-label  "> <p style="margin-left:30px;  width:1000px">Excellence Group Common Notices.</p></label>
+            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+              <path d="M2 8.36364L6.23077 12L13 2"></path>
+            </svg>
+          </div>
+  
+          <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <defs>
+              <filter id="goo-12">
+                <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"></fegaussianblur>
+                <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7"
+                  result="goo-12"></fecolormatrix>
+                <feblend in="SourceGraphic" in2="goo-12"></feblend>
+              </filter>
+            </defs>
+          </svg>
+        </div>
+
+       
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button id="Cancel" type="button" class=" rounded-2 p-2 btn btn-outline-dark"
+    (click)="clearArray()">Cancel</button>
+
+
+    <button id="Apply" type="button" class=" rounded-2 search-input p-2 btn btn-outline-dark"
+      (click)="Apply()">Apply</button>
+  </div>
+</ng-template>
+<ng-container *ngIf="showError">
+  <div class="container">
+    <div class="row">
+        <div class="col">
+            <div class="image-wrapper image-wrapper2">
+                <img src="assets/img/errorImg.png" alt=""    class="img-fluid">
+                <p class="notice-text2">Sorry, something went wrong on our end</p>
+            </div>
+        </div>
+    </div>
+  </div>
+</ng-container>

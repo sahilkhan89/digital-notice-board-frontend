@@ -1,0 +1,12 @@
+<div class="container">
+<div  *ngIf="showTemplate" class="row outer">
+   <div class="col-lg-3 col-md-4 col-sm-6" *ngFor ="let temp of templatesArray" (click)="selectTemplate(temp)">   
+      <app-inner [currentTemplate]="temp"></app-inner> 
+   </div> 
+</div>
+
+<!-- form2 rounting -->
+<button class="btn text-light fs-5 fw-bold" (click)="onSelect()">Select</button>
+</div>
+<app-form2 *ngIf="showForm" [templateForm]="templateForm" [fieldInfo]="fieldInfo"></app-form2>
+<div class=" bg "></div>

@@ -1,0 +1,30 @@
+.container-fluid {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: white; 
+    z-index: 1000; 
+    color: white; 
+    text-align: center; 
+     padding-top: 5%; 
+  }
+  .container-content {
+    position: relative;
+    z-index: 1001; 
+  }
+  .text{
+    color: black;
+    font-size: 50px;
+  }
+  @media screen and (max-width: 767px) {
+    .container-fluid {
+      padding-top: 30%; 
+    }
+  }
+  .button-1:hover{
+    background-color: #CBD6E2;
+    color: black;
+    font-weight: bold;
+   }

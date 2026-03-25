@@ -1,0 +1,791 @@
+<div class="conatiner-fluid main px-3 ">
+  <!-- <app-spinner [show]="showSpinner"></app-spinner> -->
+
+  <div class="row">
+    <div class="col">
+      <div class="btn-group " role="group" aria-label="Basic mixed styles example">
+        <button type="button" class="breadcrumb-item1 border-0"><a routerLink="/main">Dashboard</a></button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+        <button type="button" class="breadcrumb-item1 border-0 active1 ">Admin Profile</button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3 max-height-admin">
+    <div class="col-lg-3 col-md-5 col-sm-12 bg-white px-5 py-5 border-end">
+      <div class="img-container rounded-circle w-50 m-auto rounded-2">
+        <ng-container *ngIf="adminprofile;else default">
+          <img [src]="adminprofile" alt="" class="rounded-circle img-fluid">
+        </ng-container>
+        <ng-template #default>
+          <img src="https://t3.ftcdn.net/jpg/03/46/83/96/240_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg" alt=""
+            class="rounded-circle img-fluid">
+        </ng-template>
+        <input style="display: none;" #file_input type="file" (change)="onFileSelected($event)" accept="image/*">
+      </div>
+
+      <div class="info mt-3">
+        <!-- <h1 class="">Admin Profile</h1> -->
+        <!-- <button class="text-light rounded-3 border-0 px-3 py-2 fw-bold edit" (click)="edits()">
+            <img src="assets/icons2/WhiteEdit.png" alt="" width="20px" class="">
+            Edit Profile</button> -->
+        <ng-container *ngIf="adminDetails?.userName">
+          <h3 class="text-blue fw-bold text-center">{{adminDetails.userName}}</h3>
+        </ng-container>
+        <p class="card-text email mt-3">
+          <span class="fw-bold">Email:</span>
+          <ng-container *ngIf="adminDetails?.email">
+            {{ adminDetails.email }}</ng-container>
+        </p>
+
+        <p class="card-text">
+          <span class="fw-bold">Role:</span>
+          <ng-container *ngIf="adminDetails?.role">
+            {{ adminDetails.role}}</ng-container>
+        </p>
+        <p class="card-text">
+          <span class="fw-bold">Department Name:</span>
+          <ng-container *ngIf="adminDetails?.departmentName">
+            {{ adminDetails.departmentName ==='Accounts' ? adminDetails.departmentName:adminDetails.departmentName |uppercase }}</ng-container>
+        </p>
+        <p class="card-text">
+          <span class="fw-bold">Contact:</span>
+          <ng-container *ngIf="adminDetails?.contact">
+            {{ adminDetails.contact }}</ng-container>
+        </p>
+        <p class="card-text">
+          <span class="fw-bold">Address:</span>
+          <ng-container *ngIf="adminDetails?.address">
+            {{ adminDetails.address}}</ng-container>
+        </p>
+        <button class="text-light rounded-3 border-0 px-3 py-2 fw-bold edit w-100" (click)="openEditModal(edit)">
+          <fa-icon [icon]="faEdit"></fa-icon>
+          Edit Profile
+        </button>
+        <!-- <button type="button" class="text-light rounded-3 border-0 px-3 py-2 fw-bold  w-15"  style="width: 40px !important ; height: 30px;" (click)="statusActiveDeactive()"><img src="assets/icons/icons8-active-16.png" alt="Activate Notice"></button> -->
+
+      </div>
+    </div>
+    <mat-tab-group class="col-lg-9 col-md-7 col-sm-12 bg-white rounded-2 px-4 py-2" (selectedTabChange)="getData()">
+      <mat-tab label="History">
+          <app-spinner [show]="showSpinner_"></app-spinner>
+          <div class="row">
+            <div class="col-lg-2 col-md-2 col-sm-12">
+              <h2 class="text-blue fs-3 fw-bold">History</h2>
+            </div>
+            <div class="col-lg-10 col-md-10 col-sm-12 text-end ">
+              <!-- <button class="text-light fw-bold border-0 rounded-2 py-1 px-3 schedule-btn mb-2" (click)="toggleOtherDiv()">Scheduled Notices</button> -->
+    
+              <pagination-controls *ngIf="!noHistory" (pageChange)="changePage($event)" id="element"
+                class=" fs-6 fw-bold"></pagination-controls>
+                
+            </div>
+          <div class="row cards-row px-2" [ngClass]="{'cards':showSpinner}">
+            <!-- <app-spinner [show]="showSpinner"></app-spinner> -->
+            <ng-container *ngIf="showSpinner">
+              <ng-container *ngFor="let skelton of skeleton">
+                <div class="col-lg-4 col-md-12 col-sm-12 mt-3">
+                  <div class="card p-4">
+                    <span class="skeleton-box" style="width:20%;"></span>
+                    <span class="skeleton-box mt-3" style="width:83%;"></span>
+                    <span class="skeleton-box mt-3" style="width:80%;"></span>
+                    <span class="skeleton-box mt-3" style="width:80%;"></span>
+                    <br>
+                    <div class="read-more-hr bottom-hr">
+                      <hr>
+                      <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+                      <!-- <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+                    <div class="skeleton-box read-more-skeleton" style="width:20%;"></div> -->
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+            <hr>
+            <div class="row cards" >
+              <ng-container *ngIf="adminNotices && adminNotices.length > 0">
+                <div class="col-lg-4 col-md-12 col-sm-12"
+                  *ngFor="let card of adminNotices | paginate: {itemsPerPage: 12, currentPage: currentPage,totalItems: totalCount, id: 'element' }">
+                  <div class="card mt-4 position-relative" [ngClass]="{'disable-css':card.status==='disable'}">
+                    <div class="card-body" [ngClass]="!card.description ? 'p-2' : 'px-4 py-0'">
+                      <ng-container *ngIf="card.description;else image">
+                        <h5 class="card-title fw-bold mt-4 text-blue fs-5">{{card.noticeTitle | truncate:2}}</h5>
+                        <p class="card-text custom_table_ card-t" [innerHTML]="convertHtml(card.description, 130)"></p>
+                      </ng-container>
+                      <ng-template #image>
+                        <div class="slider-img">
+                          <div class="image-container image-contain">
+                            <div class="main-carausel m-auto">
+                              <ngb-carousel>
+                                <ng-template ngbSlide *ngFor="let base64Image of card.images_url">
+                                  <div class="picsum-img-wrapper">
+                                    <img [src]="base64Image" alt="Random first slide" class="w-100 rounded-1 c-img" />
+                                  </div>
+    
+                                </ng-template>
+    
+                              </ngb-carousel>
+                            </div>
+    
+                          </div>
+    
+                        </div>
+    
+    
+                      </ng-template>
+                    </div>
+                    <div class="status" style="font-size: small;">
+                      <div>
+                        <p class="mb-3"> Status: {{card.status}}</p>
+                      </div>
+    
+                    </div>
+                    <div class="container-fluid position-relative m-0 p-0">
+                      <div class="row">
+                      <div class="col-7 ">
+                        <button class="read-more rounded-pill py-1 mt-1 px-3 border-0 text-light fw-bold"
+                          (click)="selectItem(card,content1)" [disabled]="card.status === 'disable'">Read More</button>
+                      </div>
+                      <div class="col-2">
+                        <button type="button btn12 mb-2" ngbTooltip="Edit"
+                          [ngClass]="{'cursor-none':card.status==='disable'}" (click)="openEditNotice(editNotice,card)"
+                          class="btnnn mt-1" [disabled]="card.status === 'disable'">
+                          <!-- <img src="assets/icons/edit2.png"  class="editImg " > -->
+                          <fa-icon [icon]="faEdit" class="neela"></fa-icon>
+    
+                        </button>
+                        </div>
+                       <div class="col-3">
+                        <ng-container *ngIf="card.status==='enable' ; else disable">
+                          <div class="form-check form-switch cursor-pointer mb-2">
+                            <input mdbCheckbox class="form-check-input bb" type="checkbox" id="flexSwitchCheckDefault"
+                              [checked]="card.status" ngbTooltip="Deactivate" (change)="statusActiveDeactive(card)"  [ngStyle]="{'background-color': card.status ? '#4B49AC' : 'rgb(215, 215, 215)'}" />
+                          </div>
+                        </ng-container>
+    
+                        <ng-template #disable>
+                          <div class="form-check form-switch cursor-pointer mb-2">
+                            <input mdbCheckbox class="form-check-input bb" type="checkbox" id="flexSwitchCheckDefault"
+                              [disabled]="!card.status" (change)="statusActiveDeactive(card)" ngbTooltip="Activate"  [ngStyle]="{'background-color': card.status ? 'rgb(215, 215, 215)' : '#4B49AC'}" />
+                          </div>
+                        </ng-template>
+                      </div>
+                      </div>
+                      </div>
+    
+                    </div>
+                  </div>
+    
+              </ng-container>
+             
+    
+              
+              <div style="text-align: center;" *ngIf="noHistory">
+                <p class="text-secondary fs-4 fw-bold ">No History found.</p>
+              </div>
+    
+              
+            </div>
+    
+           
+    
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="Scheduled Notices" > 
+       
+        <app-spinner [show]="showSpinner_"></app-spinner>
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-12">
+            <h2 class="text-blue fs-3 fw-bold">Scheduled Notices</h2>
+          </div>
+         
+          <div class="col-lg-5 col-md-4 col-sm-12 text-end ">
+            <!-- <button class="text-light fw-bold border-0 rounded-2 py-1 px-3 schedule-btn mb-2" (click)="toggleOtherDiv()">Scheduled Notices</button> -->
+         
+            <pagination-controls *ngIf="!noHistory" (pageChange)="changePage($event)" id="element1"
+              class=" fs-6 fw-bold"></pagination-controls>
+              
+          </div>
+          <div class="col-lg-3 col-md-4 col-sm-12">
+            <label class="schedule-check" *ngIf="role==='SuperAdmin'">
+              <input type="checkbox" (click)="onCheckboxClick($event)"> Your Schedule Notices
+    
+            </label>
+          </div>
+        <div class="row cards-row px-2" [ngClass]="{'cards':showSpinner}">
+          <!-- <app-spinner [show]="showSpinner"></app-spinner> -->
+          <ng-container *ngIf="showSpinner">
+            <ng-container *ngFor="let skelton of skeleton">
+              <div class="col-lg-4 col-md-12 col-sm-12 mt-3">
+                <div class="card p-4">
+                  <span class="skeleton-box" style="width:20%;"></span>
+                  <span class="skeleton-box mt-3" style="width:83%;"></span>
+                  <span class="skeleton-box mt-3" style="width:80%;"></span>
+                  <span class="skeleton-box mt-3" style="width:80%;"></span>
+                  <br>
+                  <div class="read-more-hr bottom-hr">
+                    <hr>
+                    <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+                    <!-- <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+                  <div class="skeleton-box read-more-skeleton" style="width:20%;"></div> -->
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+          <hr>
+          <div class="row cards">
+            <ng-container *ngIf="scheduledNotices && scheduledNotices.length > 0">
+              <div class="col-lg-4 col-md-12 col-sm-12"
+                *ngFor="let card of scheduledNotices | paginate: {itemsPerPage: 12, currentPage: currentPage,totalItems: totalCount1, id: 'element1' }">
+                <div class="card mt-4 position-relative "  >
+                  <div class="card-body" [ngClass]="!card.description ? 'p-2' : 'px-4 py-0'">
+                    <ng-container *ngIf="card.description;else image">
+                      <h5 class="card-title fw-bold mt-4 text-blue fs-5">{{card.noticeTitle | truncate:2}}</h5>
+                      <p class="card-text custom_table_ card-t" [innerHTML]="convertHtml(card.description, 130)"></p>
+                    </ng-container>
+                    <ng-template #image>
+                      <div class="slider-img">
+                        <div class="image-container image-contain">
+                          <div class="main-carausel m-auto">
+                            <ngb-carousel>
+                              <ng-template ngbSlide *ngFor="let base64Image of card.images_url">
+                                <div class="picsum-img-wrapper">
+                                  <img [src]="base64Image" alt="Random first slide" class="w-100 rounded-1 c-img" />
+                                </div>
+  
+                              </ng-template>
+  
+                            </ngb-carousel>
+                          </div>
+  
+                        </div>
+  
+                      </div>
+  
+  
+                    </ng-template>
+                  </div>
+                  <div class="status" style="font-size: small;">
+                    <div>
+                      <p class="mb-3"> Schedule Date:  {{ card.noticeStartDate | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+                    </div>
+  
+                  </div>
+                  <div class="container-fluid position-relative m-0 p-0">
+                    <div class="row">
+                    <div class="col-7 ">
+                      <button class="read-more rounded-pill py-1 mt-1 px-3 border-0 text-light fw-bold"
+                        (click)="selectItem(card,content2)" [disabled]="card.status === 'disable'">Read More</button>
+                    </div>
+                    <div class="col-5 text-end pe-4" >
+                      <button type="button" ngbTooltip="Edit"
+                       (click)="openEditNotice(editNotice1,card)"
+                        class="btnnn mt-1" >
+                        <fa-icon [icon]="faEdit" class="neela"></fa-icon>
+  
+                      </button>
+                      </div>
+                    
+                    </div>
+                    </div>
+  
+                  </div>
+                </div>
+  
+            </ng-container>
+           
+            
+            <div class="d-flex justify-content-center align-items-center h-100" *ngIf="noHistory1">
+              <p class="text-secondary fs-4 fw-bold ">No Scheduled Notices found.</p>
+            </div>
+  
+            
+          </div>
+  
+        
+  
+        </div>
+      </div></mat-tab>
+    </mat-tab-group>
+    
+   
+  </div>
+
+  <!-- edit notice modal -->
+  <ng-template #editNotice let-modal>
+    <div class="modal-header">
+      <h3 class="modal-title fs-5 text-blue fw-bold">Update Notice</h3>
+
+      <button type="button" class="btn-close close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="modalForm">
+
+        <div class=" form-group col-12">
+          <label for="title" class="form-label">Title: <span class="text-danger"
+              style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+          <input type="text" class="form-control p-2 mb-1" id="title" formControlName="title"
+            placeholder="Notice Title" />
+
+        </div><br>
+
+
+        <div class=" form-group col-12" *ngIf="modalForm.value.description">
+          <label for="description" class="form-label">Description: <span class="text-danger"
+              style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+          <!-- <textarea type="text" class="form-control p-2 mb-1" id="description" [rows]="7"
+              formControlName="description" [innerHTML]="html">{{ htmlTextContent }}</textarea> -->
+          <ng-container *ngIf="isPlainText(modalForm.value.description); else ckeditorTemplate">
+            <textarea class="form-control p-2 mb-1" id="description" [rows]="7"
+              formControlName="description"></textarea>
+          </ng-container>
+
+          <ng-template #ckeditorTemplate>
+            <ckeditor formControlName="description" [config]="editorConfig" [editor]="Editor"></ckeditor>
+          </ng-template>
+
+
+        </div><br>
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-12 mt-2">
+            <span class="">Department Name:</span>
+            <br>
+            <div class="department rounded-2 p-2 mt-2">
+            <ng-container  *ngIf="adminDetails?.departmentName">
+              {{ adminDetails.departmentName |uppercase }}</ng-container></div>
+          </div>
+          <div class="form-group col-lg-4 col-md-4 col-sm-12  mt-2">
+            <label for="category" class="form-label">Select Category: </label><br>
+            <ng-container>
+              <select class="form-select p-2" aria-label="Select Category" id="category" name="" id="" disabled>
+                <option value="Sports">Sports</option>
+                <option value="Event"> Events</option>
+                <option value="Guest">Guest</option>
+                <option value="Interview">Interview</option>
+                <option value="Placement">Placement</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Attendance">Attendance</option>
+                <option value="Holiday">Holiday</option>
+                <option value="Exam">Exam</option>
+                <option value="Result">Result</option>
+                <option value="Other">Other</option>
+              </select>
+            </ng-container>
+            <ng-template>
+              <select class="form-select p-2" aria-label="Select Category" id="category" name="" id="" disabled>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Document">Documents Related Notice</option>
+                <option value="Noc">NOC</option>
+                <option value="Enrollment_Form">Enrollment_Form</option>
+              </select>
+            </ng-template>
+
+
+          </div>
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12">
+            <label for="startDate" class="form-label ">Schedule Date: <span class="text-danger"
+                style="font-size: 1.4em; ">*</span></label>
+            <input type="date" class="form-control p-2 rounded-1 bg " id="startDate" formControlName="startDate"
+              placeholder="" readonly/>
+            <div class="req" style="color: red;" *ngIf=" modalForm.get('startDate')?.hasError('invalidStartDate')">
+              Start Date must be greater than or equal to the current date.
+            </div>
+          </div><br>
+        </div>
+
+        <div class="row mt-3">
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12 ">
+            <label for="endDate" class="form-label">End Date: <span class="text-danger"
+                style="font-size: 1.4em; position: relative; top: 4px;">*</span>
+            </label><br>
+            <input type="date" class="form-control p-2 mb-1" id="endDate" formControlName="endDate" placeholder="" />
+            <div class="req" style="color: red;" *ngIf=" modalForm.get('endDate')?.hasError('invalidEndDate')">
+              End date cannot be earlier than the current date or the start date.
+            </div>
+          </div>
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12 mt-2">
+            <label for="timerDropdown" class="form-label">Select Timer:</label>
+            <select id="timerDropdown" class="form-select p-2" aria-label="Select timeDuration" disabled>
+              <option value=5000>5 seconds</option>
+              <option value=10000>10 seconds</option>
+              <option value=15000>15 seconds</option>
+              <option value=20000>20 seconds</option>
+              <option value=30000>30 seconds</option>
+              <option value=40000>40 seconds</option>
+              <option value=50000>50 seconds</option>
+              <option value=100000>1 minutes</option>
+
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn b1 bg-blue text-light fw-bold Cancel"
+        (click)="modal.dismiss('Cross click')">Cancel</button>
+
+      <button type="button" class="btn b1 bg-blue text-light fw-bold Add " (click)="UpdateNotice()">Update</button>
+
+    </div>
+  </ng-template>
+  <ng-template #editNotice1 let-modal>
+    <div class="modal-header">
+      <h3 class="modal-title fs-5 text-blue fw-bold">Update Notice</h3>
+
+      <button type="button" class="btn-close close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="modalForm">
+
+        <div class=" form-group col-12">
+          <label for="title" class="form-label">Title: <span class="text-danger"
+              style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+          <input type="text" class="form-control p-2 mb-1" id="title" formControlName="title"
+            placeholder="Notice Title" />
+
+        </div><br>
+
+
+        <div class=" form-group col-12">
+          <label for="description" class="form-label">Description: <span class="text-danger"
+              style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+          <!-- <textarea type="text" class="form-control p-2 mb-1" id="description" [rows]="7"
+              formControlName="description" [innerHTML]="html">{{ htmlTextContent }}</textarea> -->
+          <ng-container *ngIf="isPlainText(modalForm.value.description); else ckeditorTemplate">
+            <textarea class="form-control p-2 mb-1" id="description" [rows]="7"
+              formControlName="description"></textarea>
+          </ng-container>
+
+          <ng-template #ckeditorTemplate>
+            <ckeditor formControlName="description" [config]="editorConfig" [editor]="Editor"></ckeditor>
+          </ng-template>
+
+
+        </div><br>
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-12 mt-2">
+            <span class="">Department Name:</span>
+            <br>
+            <div class="department rounded-2 p-2 mt-2">
+            <ng-container  *ngIf="adminDetails?.departmentName">
+              {{ adminDetails.departmentName |uppercase }}</ng-container></div>
+          </div>
+          <div class="form-group col-lg-4 col-md-4 col-sm-12  mt-2">
+            <label for="category" class="form-label">Select Category: </label><br>
+            <ng-container>
+              <select class="form-select p-2" aria-label="Select Category" id="category" name="" id="" disabled>
+                <option value="Sports">Sports</option>
+                <option value="Event"> Events</option>
+                <option value="Guest">Guest</option>
+                <option value="Interview">Interview</option>
+                <option value="Placement">Placement</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Attendance">Attendance</option>
+                <option value="Holiday">Holiday</option>
+                <option value="Exam">Exam</option>
+                <option value="Result">Result</option>
+                <option value="Other">Other</option>
+              </select>
+            </ng-container>
+            <ng-template>
+              <select class="form-select p-2" aria-label="Select Category" id="category" name="" id="" disabled>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Document">Documents Related Notice</option>
+                <option value="Noc">NOC</option>
+                <option value="Enrollment_Form">Enrollment_Form</option>
+              </select>
+            </ng-template>
+
+
+          </div>
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12">
+            <label for="startDate" class="form-label ">Schedule Date: <span class="text-danger"
+                style="font-size: 1.4em; ">*</span></label>
+            <input type="date" class="form-control p-2 rounded-1 " id="startDate" formControlName="startDate"
+              placeholder="" />
+            <div class="req" style="color: red;" *ngIf=" modalForm.get('startDate')?.hasError('invalidStartDate')">
+              Start Date must be greater than or equal to the current date.
+            </div>
+          </div><br>
+        </div>
+
+        <div class="row mt-3">
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12 ">
+            <label for="endDate" class="form-label">End Date: <span class="text-danger"
+                style="font-size: 1.4em; position: relative; top: 4px;">*</span>
+            </label><br>
+            <input type="date" class="form-control p-2 mb-1" id="endDate" formControlName="endDate" placeholder="" />
+            <div class="req" style="color: red;" *ngIf=" modalForm.get('endDate')?.hasError('invalidEndDate')">
+              End date cannot be earlier than the current date or the start date.
+            </div>
+          </div>
+          <div class=" form-group col-lg-4 col-md-4 col-sm-12 mt-2">
+            <label for="timerDropdown" class="form-label">Select Timer:</label>
+            <select id="timerDropdown" class="form-select p-2" aria-label="Select timeDuration" disabled>
+              <option value=5000>5 seconds</option>
+              <option value=10000>10 seconds</option>
+              <option value=15000>15 seconds</option>
+              <option value=20000>20 seconds</option>
+              <option value=30000>30 seconds</option>
+              <option value=40000>40 seconds</option>
+              <option value=50000>50 seconds</option>
+              <option value=100000>1 minutes</option>
+
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn b1 bg-blue text-light fw-bold Cancel"
+        (click)="modal.dismiss('Cross click')">Cancel</button>
+
+      <button type="button" class="btn b1 bg-blue text-light fw-bold Add " (click)="UpdateNotice()">Update</button>
+
+    </div>
+  </ng-template>
+  <!-- full notice modal -->
+
+  <ng-template #content1 let-modal>
+    <ng-container *ngIf="selectedCard">
+      <div class="modal-body text-center  m-body" [style.background-image]="'url(' + backgroundImage + ')'">
+        <div class="head d-flex justify-content-between">
+          <div>
+            <img src="assets/ssismlogo.png" alt="" width="30px">
+            <span class="fw-bold fs-5 ms-2 mt-2" [style.color]="Color">Announcements</span>
+          </div>
+          <button type="button"
+            class="btn-close bg-light text-muted fs-6 me-3  rounded-circle position-absolute top-0 end-0 mt-3 me-2"
+            aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+
+        </div>
+
+        <div class="row">
+          <div class="" [ngClass]="allImages.length>0? (!desc ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12'):'d-none'">
+            <div class="image-container">
+              <div class="main-carausel p-5" data-interval="10000">
+                <ngb-carousel>
+                  <ng-template ngbSlide *ngFor="let image of allImages">
+
+                    <img [src]="image" alt="" class="img-carausel" [ngClass]="!desc ? 'increase-img' : 'w-100'">
+                  </ng-template>
+
+
+                </ngb-carousel>
+              </div>
+            </div>
+            <!-- <div class="btns1">
+          <button (click)="showPrevious()" class="pre fw-bold">Previous</button>
+          <button (click)="showNext()" class="next fw-bold">Next</button>
+        </div> -->
+          </div>
+          <div *ngIf="desc" [ngClass]="allImages.length>0 ? 'col-6':'col-12'">
+            <div class="back">
+              <div *ngFor="let card of  adminNotices">
+                <h3 class="fw-bold text-center mt-1 fs-4" [style.color]="Color2" *ngIf="card.noticeId==id">
+                  {{card.noticeTitle}}</h3>
+                <p class="fs-5 mt-3 fs-6 fw-bold custom_table_" [style.color]="Color" *ngIf="card.noticeId===id"
+                  [innerHTML]="convertHtml1(card.description)"></p>
+              </div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-template>
+  <ng-template #content2 let-modal>
+    <ng-container *ngIf="selectedCard">
+      <div class="modal-body text-center  m-body" [style.background-image]="'url(' + backgroundImage + ')'">
+        <div class="head d-flex justify-content-between">
+          <div>
+            <img src="assets/ssismlogo.png" alt="" width="30px">
+            <span class="fw-bold fs-5 ms-2 mt-2" [style.color]="Color">Announcements</span>
+          </div>
+          <button type="button"
+            class="btn-close bg-light text-muted fs-6 me-3  rounded-circle position-absolute top-0 end-0 mt-3 me-2"
+            aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+
+        </div>
+
+        <div class="row">
+          <div class="" [ngClass]="allImages.length>0? (!desc ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12'):'d-none'">
+            <div class="image-container">
+              <div class="main-carausel p-5" data-interval="10000">
+                <ngb-carousel>
+                  <ng-template ngbSlide *ngFor="let image of allImages">
+
+                    <img [src]="image" alt="" class="img-carausel" [ngClass]="!desc ? 'increase-img' : 'w-100'">
+                  </ng-template>
+
+
+                </ngb-carousel>
+              </div>
+            </div>
+            <!-- <div class="btns1">
+          <button (click)="showPrevious()" class="pre fw-bold">Previous</button>
+          <button (click)="showNext()" class="next fw-bold">Next</button>
+        </div> -->
+          </div>
+          <div *ngIf="desc" [ngClass]="allImages.length>0 ? 'col-6':'col-12'">
+            <div class="back">
+              <div *ngFor="let card of  scheduledNotices">
+                <h3 class="fw-bold text-center mt-1 fs-4" [style.color]="Color2" *ngIf="card.noticeId==id">
+                  {{card.noticeTitle}}</h3>
+                <p class="fs-5 mt-3 fs-6 fw-bold custom_table_" [style.color]="Color" *ngIf="card.noticeId===id"
+                  [innerHTML]="convertHtml1(card.description)"></p>
+              </div>
+
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-template>
+  <!-- notice delete modal -->
+  <ng-template #delete let-modal>
+    <div class="modal-header">
+      <h3 class="modal-title fs-5 text-blue fw-bold">Delete Notice</h3>
+
+      <button type="button" class="btn-close close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+      <h6 class="text-secondary">Are you sure you want to delete this Notice?</h6>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn b1 bg-blue text-light fw-bold Cancel"
+        (click)="modal.dismiss('Cross click') ">Cancel</button>
+
+      <button type="button" class="btn b1 bg-blue text-light fw-bold  Add" (click)="deleteNotice()">Delete</button>
+
+    </div>
+  </ng-template>
+
+  <!-- edit profile modal -->
+  <ng-template #edit let-modal>
+    <div class="modal-header modals">
+      <h5 class="modal-title">Edit Profile</h5>
+
+      <button type="button" class="btn-close bg-light rounded-circle" aria-label="Close"
+        (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body profile-max-height profile">
+      <form [formGroup]="userForm">
+        <div class="container">
+          <div class="row">
+            <div class=" col-12">
+              <div class="w-100">
+                <ng-container *ngIf="showCamera" class="camra1">
+
+                  <img src="assets/camera.png" alt="" class="camera ms-3 mb-5 rounded-3" (click)="openFileInput()">
+                </ng-container>
+                <!-- <ng-container *ngIf="adminprofile;else default">
+                <img [src]="adminprofile" alt=""
+                class="rounded-circle admin-img imgs  img-fluid align-item-center">
+              </ng-container>
+                <ng-template #default>
+                  <img [src]="imageSrc" alt=""
+                  class="rounded-circle admin-img imgs">  
+                </ng-template> -->
+
+                <img [src]="imageSrc" alt="" class="rounded-circle admin-img imgs  img-fluid align-item-center">
+
+                <div class="row">
+                  <div class="col">
+                    <div class=" form-group col-12">
+                      <label for="username" class="form-label">Name <span class="text-danger"
+                          style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+                      <input type="text" class="form-control" id="username" formControlName="username"
+                        placeholder="Enter Your Name" />
+                      <div *ngIf="
+                    submitted &&
+                    userForm.get('username').hasError('required') &&
+                    userForm.get('username').touched
+                  " class="text-danger" style="font-size: 14px; position: relative;">
+                        Admin Name is required!
+                      </div>
+                      <div
+                        *ngIf="userForm.get('username').hasError('onlySpaces') && userForm.get('username').value.trim() === ''"
+                        class="text-danger" style="font-size: 14px; position: relative;">
+                        Name cannot consist only of spaces!
+                      </div>
+
+                      <div
+                        *ngIf="userForm.get('username').hasError('minlength') && userForm.get('username').value.trim().length > 0 && userForm.get('username').value.trim().length <= 3"
+                        class="text-danger" style="font-size:14px; position: relative;">
+                        Name must be more than 3 characters!
+                      </div>
+                      <div *ngIf="userForm.get('username').hasError('maxlength')" class="text-danger"
+                        style="font-size: 14px; position: relative;">
+                        Name cannot exceed 30 characters!
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div class="  form-group col-12">
+                      <label for="contact" class="form-label">Contact <span class="text-danger"
+                          style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+                      <input type="tel" class="form-control p-2 mb-1" id="contact" formControlName="contact"
+                        placeholder="Enter Your Contact Number">
+                      <div *ngIf="userForm.get('contact').hasError('required') && submitted" class="text-danger"
+                        style="font-size: 14px; position: relative;">
+                        Contact is required!
+                      </div>
+                      <div *ngIf="userForm.get('contact').hasError('pattern') && submitted" class="text-danger"
+                        style="font-size: 14px; position: relative;">
+                        Please enter a valid 10-digit mobile number.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class=" form-group col-12 ">
+
+                  <label for="address" class="form-label">Address <span class="text-danger"
+                      style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br>
+                  <textarea class="form-control p-2 mb-1" id="address" formControlName="address"
+                    placeholder="Enter Your Address"></textarea>
+                  <h6 *ngIf="
+                      userForm.get('address').hasError('required') &&
+                       submitted
+                      " class="text-danger" style="font-size: 14px; position: relative;">
+                    Address is required!
+                  </h6>
+                  <div *ngIf="userForm.get('address').hasError('maxlength')" class="text-danger"
+                    style="font-size: 14px; position: relative;">
+                    Address cannot exceed 50 characters!
+                  </div>
+                  <div
+                    *ngIf="userForm.get('address').hasError('onlySpaces') && userForm.get('address').value.trim() === ''"
+                    class="text-danger" style="font-size: 14px; position: relative;">
+                    Address cannot consist only of spaces!
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn bg-blue text-light Cancel" (click)="modal.dismiss('Cross click')">
+        Cancel
+      </button>
+
+      <button type="button" class="btn bg-blue text-light Add" (click)="editProfile()">Update</button>
+
+    </div>
+  </ng-template>

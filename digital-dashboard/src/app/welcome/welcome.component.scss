@@ -1,0 +1,56 @@
+.welcome {
+   
+   background: linear-gradient(#F2F8FF,#dbeafb,#b6b5fc,#4B49AC);
+   
+  padding: 10vw;
+    position: absolute;
+    left: 0;
+    z-index: 1;
+   
+  }
+  img{
+    width: 25%;
+    display: block;
+    margin: auto;
+  }
+  p{
+    color: #4B49AC;
+   
+    width: 55%;
+    text-shadow: 1px 1px 10px #ebebec;
+  }
+  button{
+    background-color: #4B49AC;
+    color: white;
+   
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+  }
+  @media screen and (max-width:1000px){
+    img{
+      width: 40%;
+    }
+  }
+  @media screen and (max-width:550px){
+    .welcome{
+      padding-top: 20vw;
+    }
+    img{
+      width: 50%;
+    }
+    p{
+      
+      width: 70%;
+    }
+  }
+  @media screen and (max-width:350px){
+    .welcome{
+      padding-top: 35vw;
+    }
+    img{
+      width: 70%;
+    }
+    p{
+      
+      width: 90%;
+    }
+  }

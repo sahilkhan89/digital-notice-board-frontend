@@ -1,0 +1,51 @@
+<!-- 
+<div  [class.open]="isSidebarOpen" class="d-flex flex-column pb-5 menubar px-3 ">
+   <div ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-pills flex-column" orientation="vertical">
+      <br>
+       <ng-container ngbNavItem="">
+            
+              <a> <button ngbNavLink class=" p-2 rounded-5 bttn menu btn" (click)="toggleSidebar()">
+                  <img src="assets\icons\doc.svg" alt="" width="30px">
+               </button></a> 
+               </ng-container> 
+      <br><br>
+      <ng-container ngbNavItem="">
+         <a routerLink="/main"><button ngbNavLink class=" fw-bold p-2 w-100 rounded-5 bttn" ><img
+                  src="assets\icons\home.svg" alt="" width="30px"  ngbTooltip="Dashboard" placement="right">
+               <span class="ms-2 text-white">Dashboard</span></button></a>
+      </ng-container>
+      <br><br>
+      <ng-container ngbNavItem="">
+         <a routerLink="/allnotice"> <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn "><img src="assets\icons\an.svg" alt=""
+                  width="30px" class="rounded-5 "  ngbTooltip="All Announcements" placement="right"> <span class="ms-2 text-white ">All
+                  Announcements</span></button></a>
+      </ng-container>
+      <br><br>
+      <ng-container ngbNavItem="">
+         <a routerLink="/stepper" *ngIf="role === 'SuperAdmin'  || role=== 'Admin'"> <button ngbNavLink class=" fw-bold p-2 w-100 rounded-5 bttn"><img src="assets\icons\notice.png" alt=""
+                  class="rounded-5 " width="30px" ngbTooltip="Notice" placement="right"><span
+                  class="ms-2 text-white">notice</span></button></a>
+      </ng-container>
+      <br><br>       
+      <ng-container ngbNavItem="">
+         <a routerLink="/superadmin" *ngIf="role === 'SuperAdmin'"> <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn"><img src="assets\icons\user.svg" alt="USER"
+                  class="rounded-5 " width="30px"  ngbTooltip="Add Admin" placement="right"><span
+                  class="ms-2 text-white">User</span></button></a>
+      </ng-container>
+      <br><br>
+      <ng-template #loggedOut>
+         <a routerLink="/stepper"> <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn" (click)="login()"><img
+                  src="assets\icons\login.png" alt="" class="rounded-5 " width="30px"  ngbTooltip="Login" placement="right"><span class="ms-2 text-white">Login</span></button></a>
+      </ng-template>
+
+      <div *ngIf="auth.isAuthenticated$ | async; else loggedOut">
+         <a routerLink="/stepper"> <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn"
+            (click)="auth.logout()"><img src="assets\icons\login.png" alt="" class="rounded-5 " width="30px"
+               ngbTooltip="Logout" placement="right"><span class="ms-2 text-white">Logout</span></button></a>
+
+
+
+               <div [ngbNavOutlet]="nav" class="ms-4"></div>
+            </div>
+
+         -->

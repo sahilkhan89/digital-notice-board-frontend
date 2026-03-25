@@ -1,0 +1,167 @@
+<div class="main">
+  <!-- <app-spinner [show]="showSpinner"></app-spinner> -->
+  
+  <div class="row">
+    <div class="col-lg-6 col-md-6 col-sm-12  BradCrum">
+      <div class="btn-group " role="group" aria-label="Basic mixed styles example">
+        <button type="button" class="breadcrumb-item1 border-0"><a routerLink="/main">Dashboard</a></button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+        <button type="button" class="breadcrumb-item1 border-0 active1 ">Guest</button>
+        <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+      </div>
+    </div>
+ 
+     <div class="col-lg-3 col-md-6 col-sm-12">
+      <pagination-controls   *ngIf="dataIsAvailable && noticesData.length>0" (pageChange)="changePage($event)" id="element"
+        class=" text-end w-100  fs-5 fw-bold pagination"></pagination-controls>
+      
+     </div>
+     <div class="col-lg-3 col-md-6 col-sm-12 DropDown"  >
+      <ng-select [items]="categoryFilter" 
+      bindLabel="label" 
+      bindValue="value" deselectOnClick = "true"
+      [multiple]="true" (add)="addCategory($event)" (remove)="removeCategory($event)" (clear)="onClearCategories()"  [(ngModel)]="selectedDepartments"  placeholder="Select Filter">
+     </ng-select></div>
+  </div>
+  <div class="row cards-row">
+    <ng-container *ngIf="showSpinner">
+      <ng-container *ngFor="let skelton of skeleton">
+        <div class="col-lg-3 col-md-6 col-sm-12 mt-3">
+          <div class="card p-4 mt-3">
+            <span class="skeleton-box" style="width:20%;"></span>
+            <span class="skeleton-box mt-3" style="width:83%;"></span>
+            <span class="skeleton-box mt-3" style="width:80%;"></span>
+            <span class="skeleton-box mt-3" style="width:80%;"></span>
+
+            <div class="read-more-hr bottom-hr">
+              <hr>
+            <div class="skeleton-box read-more-skeleton" style="width:20%;"></div>
+            </div>
+          </div>    
+        </div>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="showNoData">
+      <div class="container">
+        <div class="image-container">
+          <img src="assets/nodataa.png" alt="Your Image" class="centered-image" />
+          <!-- <div class="bottom-text">No Data Found!</div> -->
+        </div>
+      </div>
+    </ng-container>
+    <ng-container>
+      <ng-container
+        *ngFor="let card of noticesData | paginate: { itemsPerPage: 12, currentPage: currentPage,totalItems:totalCount, id:'element'}">
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <div class="card p-4 mb-3 mt-3" [ngClass]="{'Selected':card.noticeId===id}">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{card.noticeTitle}}</h5>
+              <p class="card-text fs-6 custom_table_" [innerHTML]="convertHtml(card.description, 100)"></p>
+              <p class="date fw-bold text-secondary">{{card.noticeCreatedDate | timeAgo}}</p>
+             
+            </div>
+            <div class="read-more-hr">
+              <hr>
+            <button class="read-more rounded-pill" (click)="selectItem(card,content1)">Read More</button>
+    
+            </div>
+          </div>
+
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+  <div class="row cards-row" >
+    <ng-container *ngIf="showNoData">
+      <div class="container">
+        <div class="image-container">
+          <img
+            src="assets/nodataa.png"
+            alt="Your Image"
+            class="centered-image"
+          />
+          
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="noticesData.length !== 0">
+      <ng-container *ngFor="let card of noticesData | paginate: { itemsPerPage: 12, currentPage: currentPage,totalItems:totalCount, id:'element'}">
+        <div class="col-lg-3 col-md-6 col-sm-12">
+          <div class="card p-4 mb-3 mt-3" [ngClass]="{'Selected':card.noticeId===id}"  >
+           
+        <div class="card-body" >
+          
+          <h5 class="card-title fw-bold">{{card.noticeTitle}}</h5>
+          <p class="card-text fs-6  custom_table_" [innerHTML]="convertHtml(card.description, 100)"></p>
+           <p class="date fw-bold text-secondary">{{card.noticeCreatedDate | timeAgo}}</p>
+
+        </div>
+        <div class="read-more-hr">
+          <hr>
+        <button class="read-more rounded-pill" (click)="selectItem(card,content1)">Read More</button>
+
+        </div>
+      
+      </div>
+
+    </div>
+  </ng-container>
+    </ng-container>
+  </div>
+</div>
+<ng-template #content1 let-modal> 
+  <div class="modal-body text-center m-body" *ngIf="selectedCard" [style.background-image]="'url(' + backgroundImage + ')'">
+    <div class="head d-flex justify-content-between">
+      <div>
+        <img src="assets/ssismlogo.png" alt="" width="30px">
+      <span class="fw-bold fs-5 ms-2 mt-2"  [style.color]="Color">Announcements</span>
+    </div>
+      <button type="button" class="btn-close bg-light text-muted fs-6 me-3  rounded-circle position-absolute top-0 end-0 mt-3 me-2" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    
+    </div>
+   
+    <div class="row">
+         <div class="" [ngClass]="allImages.length>0 ? 'col-6':'d-none'">
+          <div class="image-container">
+            <div class="main-carausel p-5" data-interval="10000">
+              <ngb-carousel >
+                <ng-template ngbSlide *ngFor="let image of allImages">
+                  
+                 <img [src]="image" alt="">
+                </ng-template>
+             
+          
+              </ngb-carousel>
+            </div>
+          </div>
+          
+         </div>
+        <div  [ngClass]="allImages.length>0 ? 'col-6':'col-12'">
+        <div class="back">
+        <div *ngFor="let card of noticesData">
+          <h3 class="fw-bold text-center mt-1 fs-4" [style.color]="Color2" *ngIf="card.noticeId==id">{{card.noticeTitle}}</h3>
+          <p class="fs-5 mt-3 fs-6 fw-bold custom_table_" [style.color]="Color" *ngIf="card.noticeId===id" [innerHTML]="convertHtml1(card.description)"></p>
+        </div>
+
+
+      </div>
+
+
+    </div>
+  </div>
+</div>
+</ng-template>
+
+
+<ng-container *ngIf="showError">
+  <div class="container">
+    <div class="row">
+        <div class="col">
+            <div class="image-wrapper image-wrapper2">
+                <img src="assets/img/errorImg.png" alt=""    class="img-fluid">
+                <p class="notice-text2">Sorry, something went wrong on our end</p>
+            </div>
+        </div>
+    </div>
+  </div>
+</ng-container>

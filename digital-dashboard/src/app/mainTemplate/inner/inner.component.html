@@ -1,0 +1,57 @@
+
+<div class="container text-center">
+    <div class=" m-auto text-center h-100">
+        <div *ngIf=" currentTemplate.fields.title == 'one'" class="card-body temp1 rounded-2"
+        [class.selected]="isSelected" (click)="handleClick()">
+            <h2 class="card-title">Title</h2>
+            <h5 class="card-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Repellendus perspiciatis odio dolor excepturi consequatur quod quis veniam modi eum, provident vel. Ipsa a aut nostrum architecto, expedita reiciendis quia suscipit sunt error inventore dolores, nobis excepturi, veritatis minima! Aliquid possimus tenetur inventore earum impedit ut vel numquam quaerat voluptate dolorem.</h5>
+          
+        </div>
+        <!-- <div *ngIf="currentTemplate.fields.title == 'two'" class="card-body temp2 rounded-2"
+        [class.selected]="isSelected" (click)="handleClick()" >
+            <h2 class="card-title ">Title</h2>
+            <h5 class="">
+                <img src="assets/pic-01.jpg" alt="this" height="300vh" style="margin: auto; margin-left: 10%; margin-top:7%"/>
+            </h5>
+        </div> -->
+        <div *ngIf="currentTemplate.fields.title == 'two'" class="card-body temp2 rounded-2"
+        [class.selected]="isSelected" (click)="handleClick()" >
+           
+    <!-- <h2 class="card-title">Title</h2> -->
+    <h5 class="card-text">
+        <!-- <img src="assets/pic-01.jpg"  alt="Description" class="responsive-image"/> -->
+        <img src="assets/SSISM_template.png"  alt="Description" class="responsive-image"/>
+    </h5>
+           
+</div>
+
+
+        <div *ngIf="currentTemplate.fields.title == 'three'" class="card-body temp3 rounded-2"
+        [class.selected]="isSelected" (click)="handleClick()">
+            <h2 class="card-title ">Title</h2>
+            <h5 class="card-text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat atque vel quasi, magnam numquam quis?
+                <table style="width:100%" class="mt-2">
+                    <tr>
+                      <th>Company</th>
+                      <th>Contact</th>
+                      <th>Country</th>
+                    </tr>
+                    <tr>
+                      <td>Alfreds </td>
+                      <td>Maria </td>
+                      <td>Germany</td>
+                    </tr>
+                    <tr>
+                      <td>Centro </td>
+                      <td>Francisco </td>
+                      <td>Mexico</td>
+                    </tr>
+                  </table>
+            </h5>
+          
+        </div>
+        
+ <!-- <app-all-notice></app-all-notice> -->
+    </div>
+</div>
+

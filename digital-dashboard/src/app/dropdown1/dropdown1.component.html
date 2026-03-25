@@ -1,0 +1,66 @@
+<!-- dropdown.component.html -->
+<div class="dropdown " #dropdown *ngIf="(role === 'SuperAdmin' || role === 'Admin') && (auth.isAuthenticated$ | async)" >
+    <button  class="btn" (click)="toggleDropdown()"> <img *ngIf="adminprofile;else default" src="{{adminprofile}}" alt="" class="profile-img img-fluid" ngbTooltip="Profile" placement="bottom" >
+    </button>
+    <ng-template #default>
+      <img src="https://t3.ftcdn.net/jpg/03/46/83/96/240_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg" alt=""
+        class="rounded-circle img-fluid profile-img" >
+    </ng-template>
+    <ng-template #default1>
+      <img src="https://t3.ftcdn.net/jpg/03/46/83/96/240_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg" alt=""
+        class="rounded-circle img-fluid profile-img1" >
+    </ng-template>
+    <div *ngIf="showDropdown" class="dropdown-content">
+     <div class="back">
+        <img *ngIf="adminprofile;else default1" src="{{adminprofile}}" alt="" class="profile-img1" >
+     </div>
+     
+     <div class="info">
+        <ng-container *ngIf="adminDetails?.userName">
+            <h3  class="text-blue fw-bold text-center fs-4">{{adminDetails.userName}}</h3>
+           </ng-container>
+          <p class="card-text email fs-6">
+          
+            <ng-container *ngIf="adminDetails?.email">
+              {{ adminDetails.email }}</ng-container
+            >
+          </p>
+     </div>
+     <hr>
+     <div class="btns" *ngIf="auth.isAuthenticated$ | async">
+        <fa-icon [icon]="faUser" class="fs-6 text-muted ms-3 me-2"></fa-icon>
+
+          <a routerLink="/admin" class="text-decoration-none text-muted mt-2" (click)="hide()">
+            Admin History
+    </a>
+  
+     </div>
+     <hr>
+     <ng-template #loggedOut>
+        <fa-icon [icon]="faUserLock" class="fs-6 text-muted ms-3 me-2"></fa-icon>
+          <button
+            ngbNavLink
+            class=" text-muted "
+            (click)="login()"
+          >
+         Login
+           </button>
+      </ng-template>
+  
+      <div *ngIf="auth.isAuthenticated$ | async; else loggedOut">
+        <fa-icon [icon]="faUserLock" class="fs-6 text-secondary ms-3 me-2"></fa-icon>
+          
+          <button
+            ngbNavLink
+            class="  text-muted "
+            (click)="logout()"
+          >
+          Logout
+      
+          </button>
+  
+      </div>
+
+    </div>
+  </div>
+  

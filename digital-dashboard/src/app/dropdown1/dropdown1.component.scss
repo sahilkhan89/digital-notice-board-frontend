@@ -1,0 +1,54 @@
+.text-blue{
+    color: #4B49AC;
+}
+.dropdown{
+    max-height: 400px;
+    position: fixed;
+    right: 0;
+    top: 10px;
+    
+}
+.profile-img{
+    width: 38px;
+    border-radius: 50%;
+    border: 3px solid grey;
+}
+.dropdown-content{
+    background-color: white;
+    width: 350px;
+    height: 400px;
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    box-shadow: rgba(63, 63, 63, 0.2) 0px 2px 8px 0px;
+    border-radius: 10px;
+}
+.back{
+    height: 100px;
+    border-radius: 10px 10px 0 0;
+    // background:linear-gradient(#4B49AC,#454592,#4B49AC)
+    // background-image: url("/assets/banner.png");
+    // background-repeat: no-repeat;
+    // background-size: cover;
+    background-color: rgb(236, 236, 236);
+}
+.profile-img1{
+    width: 90px;
+    border-radius: 50%;
+    // outline: 4px solid #4B49AC;
+   margin-top: 50px;
+   margin-left: 36%;
+}
+.info{
+    text-align: center;
+    margin-top: 55px;
+}
+button{
+    background: transparent;
+    border: none;
+    cursor:  pointer !important;
+   
+}
+button:hover, a:hover{
+    color: rgba(0, 0, 255, 0.495) !important;
+}

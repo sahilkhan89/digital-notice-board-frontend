@@ -1,0 +1,57 @@
+.container-md {
+   
+    border-radius: 10px;
+    width: 100%;
+    padding-top: 50px;
+    background-color: white;
+    box-shadow: 1px 1px 15px rgb(205, 205, 206);
+    font-size: 20px;
+    color: black;
+   padding: 50px;
+    margin: auto; 
+   
+}
+
+label {
+   
+    font-weight: bold;
+}
+
+input {
+  
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    border: 1px solid rgb(182, 180, 180);
+  
+}
+
+input:hover {
+    border-color: skyblue;
+   
+}
+
+h1 {
+    text-align: center;
+    color: #F7AA00;
+}
+
+button {
+    border-style: none;
+    padding: 10px;
+    color: white;
+    background-color:  #4B49AC;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    width: 150px;
+}
+
+.req {
+    margin-top: 1px;
+}
+.btnn{
+    display: flex;
+    justify-content:space-between ;
+}

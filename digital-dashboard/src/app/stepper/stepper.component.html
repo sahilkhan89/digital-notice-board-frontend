@@ -1,0 +1,386 @@
+<div class=" bg text-center">
+  <div class="btn-group " role="group" aria-label="Basic mixed styles example" class="text-start ms-2">
+    <button type="button" class="breadcrumb-item1 border-0"><a routerLink="/main">Dashboard</a></button>
+    <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+    <button type="button" class=" border-0 active1 ">Create Notice</button>
+    <img src="assets/icons/doublearrow.svg" alt="" width="15px">
+  </div>
+
+  <!-- childstepper -->
+
+  <ng-container class="page1" *ngIf="role === 'SuperAdmin' && showSelectUi">
+    <div class="container select-container d-flex align-items-center justify-content-center flex-column">
+      <div class="row ">
+        <h3 *ngIf="!hideHeading" class="text-blue ">Select Department Type</h3>
+        <div class="mt-3 text-center col-lg-6 col-md-6 col-sm-12" *ngFor="let card of dataItems2">
+          <div *ngIf="isVisible" class="card card1">
+            <div *ngIf="card.id == 1" class="one">
+              <div class="card-body card1-body card-image" [ngClass]="{ 'selected-card': card.value === selectedCard }"
+                (click)="selectCard(card)">
+                <img src="{{ card.img }}" class="img-fluid" alt="department1" />
+              </div>
+              <br />
+              <div class="div1 text-blue fw-bold">{{ card.label }}</div>
+            </div>
+            <div *ngIf="card.id == 2" class="two">
+              <div class="card-body card1-body card-image" [ngClass]="{ 'selected-card': card.value === selectedCard }"
+                (click)="selectCard(card)">
+                <img src="{{ card.img }}" class="img-fluid" alt="department1" />
+              </div>
+              <br />
+              <div class="div1 text-blue fw-bold">{{ card.value }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+    <div class="row w-100 text-right position-relative mt-5">
+      <button *ngIf="showButton" class="btn continue1" id="mainbutton" (click)="nextCard()"
+        [disabled]="!selectedCard"> Next </button>
+    </div>
+    <div *ngIf="showFirstSet" class="minus-margin">
+      <h3 class="innerheading">Select Department</h3>
+      <div class="card-list">
+        <div class="card-container" style="margin-left: 4%">
+          <div class="card card3 text-center" *ngFor="let card of dataItems"
+            [ngClass]="{ 'selected-card': card.value === selectedType }" (click)="selectType(card)">
+            <div class="card-body d-card">
+              <img src="{{ card.img }}" alt="" class="img-fluid" />
+            </div>
+            <p class="card-title mt-4 ">{{ card.label }}</p>
+          </div>
+        </div>
+        
+
+      </div>
+      <div class="row row2">
+        <button class="n7" (click)="goBack()">Back</button>
+        <button mat-button class="n7" id="" [disabled]="isNextButtonDisabled" (click)="nextCard1()">Next</button>
+      </div>
+
+    </div>
+   
+  </ng-container>
+
+  <!-- stepper code -->
+  <div class="container-fluid" *ngIf="showStepper">
+    <mat-horizontal-stepper #stepper>
+      <mat-step [completed]="false">
+        <ng-template matStepLabel class="not">
+          <p class="fw-bold mt-2">Select Template</p>
+        </ng-template>
+        <div class="container">
+          <div class="row outer">
+            <app-inner [currentTemplate]="temp" [isSelected]="i === selectedCardIndex"
+              class="col-lg-4 mt-3 col-md-6 col-sm-12" (cardClicked)="selectCarded(i)"
+              *ngFor="let temp of templatesArray; let i = index" (click)="selectTemplate(temp)"></app-inner>
+          </div>
+        </div>
+        <!-- <a routerLink="/selectDepartment">
+          <button mat-button class="n-back">Back</button>
+        </a> -->
+
+        <!-- <button mat-button class="n1" (click)="hideStepper()" *ngIf="this.role==='SuperAdmin'">Back</button>
+        <button mat-button matStepperNext [disabled]="!selectedTemplate" (click)="onSelect()" class="n3">Next</button> -->
+        <div class="temp-btn">
+          <button mat-button class="" (click)="hideStepper()" *ngIf="this.role==='SuperAdmin'">Back</button>
+          <button mat-button matStepperNext [disabled]="!selectedTemplate" (click)="onSelect()" class=""
+            style="margin-left: 12px;">Next</button>
+        </div>
+
+      </mat-step>
+      <mat-step [completed]="false">
+        <ng-template matStepLabel class="not">
+          <p class="fw-bold mt-2">Fill Form</p>
+        </ng-template>
+        <div class="container-md ">
+          <div class="inner-container">
+            <h1>Create Notice</h1>
+            <form *ngIf="showForm" [formGroup]="templateForm" class="text-start">
+              <div class="row">
+                <div *ngFor="let field of fieldInfo"
+                  [ngClass]="field.key === 'start' || field.key === 'end' || field.key === 'category' ?'col-4':'col-12'">
+                  <label class="d-inline-block">{{ field.label }}:<span style="color: red;">*</span></label>
+                  <ng-container *ngIf="field.type === 'text'">
+                    <input type="{{field.type}}" [formControlName]="field.key" placeholder="Enter {{ field.label }}" />
+        
+</ng-container>
+
+<!-- <div class="col-12" *ngFor="let field of fieldsInfo"> -->
+  <!-- <label *ngIf="field.type !== 'file'" class="form-label">{{ field.label }}:</label> -->
+  <!-- <ng-container *ngIf="field.type !== 'file'">
+  </ng-container> -->
+  <!-- <ng-container *ngIf="field.type === 'file'">
+    <label class="form-label"></label>
+    <input type="file" [formControlName]="field.key" accept="image/*" class="form-control" />
+  </ng-container> -->
+<!-- </div> -->
+
+
+                  <ng-container *ngIf="field.type ==='textarea'">
+                    <textarea name="" id="" [formControlName]="field.key"
+                      placeholder="Enter {{ field.label }}"></textarea>
+                  </ng-container>
+                  <ng-container>
+                    <!-- <ckeditor *ngIf="field.type ==='ckeditor'" [formControlName]="field.key" [editor]="Editor"   ></ckeditor>  -->
+                    <ckeditor *ngIf="field.type ==='ckeditor'" [formControlName]="field.key" [editor]="Editor"
+                      [config]="editorConfig" class=" custom_table_">
+                    </ckeditor>
+                  </ng-container>
+
+                  <ng-container *ngIf="field.type === 'select'">
+                    <ng-container
+                      *ngIf=" selectedType ==='Iteg'||selectedType ==='Meg'||selectedType ==='Beg';else account">
+                      <select [formControlName]="field.key" class="form-select p-2" aria-label="Select Category"
+                        id="category" name="" id="">
+                        <option value="Sports">Sports</option>
+                        <option value="Event"> Events</option>
+                        <option value="Guest">Guest</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Placement">Placement</option>
+                        <option value="Certificate">Certificate</option>
+                        <option value="Attendance">Attendance</option>
+                        <option value="Holiday">Holiday</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Result">Result</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </ng-container>
+                    <ng-template #account>
+                      <select class="form-select p-2" [formControlName]="field.key" aria-label="Select Category"
+                        id="category" name="" id="">
+                        <option value="Scholarship">Scholarship</option>
+                        <option value="Document">Documents Related Notice</option>
+                        <option value="Noc">NOC</option>
+                        <option value="Enrollment_Form">Enrollment_Form</option>
+                      </select>
+                    </ng-template>
+                  </ng-container>
+                  <ng-container *ngIf="field.type === 'datetime-local'">
+                    <ng-container *ngIf="field.key === 'start';else end">
+                      <input type="{{field.type}}" [formControlName]="field.key" [(ngModel)]="currentDate"
+                        placeholder="Enter {{field.label}}" />
+
+                      <div class="req" style="color: red;"
+                        *ngIf="submitted && templateForm.get(field.key)?.hasError('invalidStartDate')">
+                        Start Date must be greater than or equal to the current date.
+                      </div>
+                    </ng-container>
+                    <ng-template #end>
+                      <input type="{{field.type}}" [formControlName]="field.key" [(ngModel)]="endDate"
+                        placeholder="Enter {{field.label}}" />
+                      <div class="req" style="color: red;"
+                      *ngIf="submitted  && ( templateForm.get(field.key)?.hasError('invalidEndDate') || endDate < currentDate)">
+                        End date cannot be earlier than the current date or the start date.
+                      </div>
+                    </ng-template>
+                  </ng-container>
+
+                  <div class="req" style="color: red;"
+                    *ngIf="submitted && templateForm.get(field.key)?.hasError('required')">
+                    {{field.label}} is required</div>
+
+                  <div class="req" style="color: red;"
+                    *ngIf="submitted && field.key==='title' &&  templateForm.get(field.key)?.hasError('maxlength')">
+                    {{field.label}} cannot exceed 40 characters!</div>
+
+                  <div class="req" style="color: red;"
+                    *ngIf="submitted && field.key==='title' && templateForm.get(field.key)?.hasError('minlength')">
+                    {{field.label}} must be more than 5 characters!</div>
+
+                  <div class="req" style="color: red;"
+                    *ngIf="submitted && (field.key==='description' || field.key==='ckeditor')  &&  templateForm.get(field.key)?.hasError('minlength')">
+                    {{field.label}} must contain 100 characters!</div>
+
+
+
+                </div>
+                <div class="row">
+                  <div class="col col-md-12 col-lg-12 col-sm-12 mt-3">
+                    <div *ngIf="selectedType!=='Accounts'"class="col-lg-12 col-md-12 col-sm-12">
+                      <input type="checkbox" (change)="allDepartment($event)" [checked]="isAllDepartment"
+                        class="check mt-3" />
+                      <p class="fs-6 fw-bold d-inline-block ms-1 chech-data">Do you want to show this notice to all
+                        Excellence Groups?</p>
+                    </div>
+                    <div class="col-lg-12 col-md-12  col-sm-12 mt-0">
+                      <input type="checkbox" (change)="importantValue($event)" [checked]="isImportant"
+                        class="check mt-3" />
+                      <p class="fs-6 fw-bold d-inline-block ms-1  chech-data">Mark this notice as important</p>
+                    </div>
+                  </div>
+
+                </div>
+              <!-- <ng-container *ngIf="uploadImages"> -->   
+                <div  *ngIf="uploadImages"  class="row ms-1">
+                  <div class="col col-md-6 col-lg-6 col-sm-6  main_image_container text-center">
+                    <div>
+                      <label for="fileInput" class="Upload_input_image text-center ">Upload
+                        <br><img class="imgDiv mt-1" src="assets/icons/uploadimg.png" width="100vw" alt="Upload Image"
+                          style="border-radius: 10%;">
+                      </label>
+                      <h5>
+                        If you want to upload an image then click
+                        on this image
+                      </h5>
+
+                      <input type="file" id="fileInput" (change)="onFilesSelected($event)" accept="image/*"
+                        style="display: none" multiple />
+                     
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-6 col-sm-6">
+                    <div class="col  col-lg-12 col-md-12 col-sm-12">
+                      <!-- <div *ngIf="files.length > 0"   class="  image-container "> -->
+                      <!-- <img [src]="base64Image" alt="Uploaded Image" file="selectedImages" class="input-image " /> -->
+                      <!-- <ul>
+                          <h5 >Uploaded</h5>
+                          <li  class="mt-2"  *ngFor="let file of files ; let i = index">{{ file.name }}</li>
+                          <button class="btn btn-danger btn-sm ms-2" (click)="removeFile(i)">Delete</button>
+                        </ul> -->
+                      <!-- <button class="close-icon" (click)="removeImage(base64Image)">
+                          <img src="assets/icons/cross.svg" alt="" width="30px">
+                        </button> -->
+                      <!-- </div>
+                    </div> -->
+                      <div *ngIf="files.length > 0" class="image-container">
+                        <ul>
+                          <h5>Uploaded</h5>
+                          <li *ngFor="let file of files; let i = index" class="mt-2"
+                            class="mt-2 d-flex justify-content-between">
+                            {{ file.name }}
+                            <button class="img_delete" (click)="removeFile(i)">
+                              <img src="assets/icons/deleteicon.png" alt="Delete"></button>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <!-- </ng-container> -->
+                <!-- <div class="row">
+                <div class="col col-md-12 col-lg-12 col-sm-12 mt-3">
+                <div class="imgDiv">
+                  <label for="fileInput" class="Upload_input_image me-5">If you want to upload an image then click on this image
+                    <br><img
+                      src="https://png.pngtree.com/png-vector/20191129/ourlarge/pngtree-image-upload-icon-photo-upload-icon-png-image_2047547.jpg"
+                      width="100vw" alt="Upload Image" style="border-radius: 10%;">
+                  </label>
+                  <input type="file" id="fileInput" (change)="onFilesSelected($event)" accept="image/*"
+                    style="display: none" multiple />
+                 
+                  <div *ngFor=" let base64Image of base64Images " class="d-inline-block image-container">
+                    <img [src]="base64Image" alt="Uploaded Image" file="selectedImages" class="input-image " />
+                  </div>
+                </div>
+              </div>
+            </div> -->
+              </div>
+            </form>
+            <div  id="Note">
+              <ul>
+                <h6 class="text-start ">Note</h6>
+                <li class="text-start " *ngIf="selectedType!=='Accounts'">Clicking on the checkbox "Do you want to show this notice to all Excellence Groups" allows you to create the notice for all excellence groups, applying it universally.</li>
+                <li class="text-start">
+                  If you click on the checkbox indicating an important notice, you can display that notice as important.
+                </li>
+                <li class="text-start">
+                  
+             The default time for each notice in the carousel is set to 5 seconds.
+                </li>
+              </ul>
+            </div>
+          </div>
+         
+        </div>
+        <button mat-button matStepperPrevious class="n2">Back</button>
+        <button mat-button class="n3 " (click)="submitForm(stepper)">Next</button>
+      </mat-step>
+      <mat-step [completed]="false">
+        <ng-template matStepLabel>
+          <p class="fw-bold mt-2">Preview</p>
+        </ng-template>
+        <div class="preview" *ngIf="showPreview">
+                <div class="container-fluid mt-2 main-preview">
+                  <div class="row">
+                    <div class="col-lg-9 col-md-12 col-sm-12 mt-2">
+                      <div class="container-fluid p-1 PreImg" [style.backgroundImage]="'url(' + selectedImage + ')'">
+                        <div class="row" >
+                          <div class="col col-lg-6 col-md-6 m-auto pt-2 col-sm-12  carousel1" [ngClass]="base64Images.length!==0? (selectedTemplate?.fields?.title === 'two' ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12'):'d-none'">
+                            <ngb-carousel [interval]="4000">
+                              <ng-template ngbSlide *ngFor="let base64Image of base64Images">
+                                <div class="picsum-img-wrapper">
+                                  <img [src]="base64Image" alt="Random first slide" class="h-50 mt-3" />
+                                </div>
+                              </ng-template>
+                            </ngb-carousel>
+                          </div>
+                          <div *ngIf="selectedTemplate?.fields?.title !== 'two'" class="Preview_description custom-scrollbar"  
+                          [style.color]="getTextColor()" 
+                          [ngClass]="base64Images.length!==0 ? 
+                          'col-lg-6 col-md-10 col-sm-12 m-auto':'col-lg-8 m-auto col-sm-12'" >
+                            <h5 class="p-3 text-center title fw-bold fs-3">{{previewVal?.title | truncate:5}}</h5>
+                            <p class="text-center description custom_table_" [innerHTML]="html"></p>
+                          </div>
+  <!-- <div class="Preview_description custom-scrollbar"
+     [style.color]="getTextColor()"
+     [ngClass]="base64Images.length!==0 ? 
+ 'col-lg-6 col-md-10 col-sm-12 m-auto':'col-lg-8 m-auto col-sm-12'" >
+    <div class="d-flex flex-column align-items-center">
+        <h5 class="p-3 text-center title fw-bold fs-3">{{previewVal?.title | truncate:5}}</h5>
+        Check if description is defined before rendering
+        <ng-container *ngIf="previewVal?.description !== undefined" 
+        [ngClass]="base64Images.length!==0 ? 
+                          ' col-12 m-auto mt-5 ms-5 h-30':'col-12 m-auto '" > 
+        </ng-container>
+    </div>
+ </div> -->
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 col-sm-12 mt-2" >
+                      <div class="color-picker p-3">
+                      <p class="text-muted fw-bold">Select theme for background</p>
+
+                      <mat-tab-group>
+                        <mat-tab label="Dark Theme">
+                          <div class="row  mt-2">
+
+                            <div class="col-lg-3 col-md-1 mt-2 col-sm-3 "  *ngFor="let item of darkArray">
+                              <img src="{{ item.img }}" alt="" class="notice-img select-img" (click)="setBackgroundImage(item.img,item.id)">
+                            </div>
+                           
+                          </div> 
+                        </mat-tab>
+                        <mat-tab label="Light Theme">
+                          <div class="row  mt-2">
+
+                            <div class="col-lg-3 col-md-1 col-sm-3 mt-2"  *ngFor="let item of lightArray">
+                              <img src="{{ item.img }}" alt="" class="notice-img select-img" (click)="setBackgroundImage(item.img, item.id)">
+                            </div>
+                           
+                          </div>
+                         </mat-tab>
+                      </mat-tab-group>
+                       
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              
+        </div>
+        
+       
+          <button mat-button matStepperPrevious class="n5">Back</button>
+          <button mat-button (click)="finishStepper()" class="n6 ">Finish</button>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+</div>
+<app-spinner [show]="showSpinner"></app-spinner>
+<!-- [childData]="parentData" -->
+
+<!-- <div class="gola"></div> -->

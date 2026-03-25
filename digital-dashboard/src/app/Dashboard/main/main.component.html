@@ -1,0 +1,1116 @@
+<div [style.width.vw]="mainComponentWidth" class="main">
+
+  <!-- //User Dashboar -->
+<ng-container *ngIf="!IsAuthenticate ;else userDash">
+  <div class="main-carausel p-5 ms-4" data-interval="10000">
+    <ngb-carousel *ngIf="images">
+      <ng-template ngbSlide>
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="data d-inline-block">
+                <h1 class="fw-bold text-green fs-2">ITEG</h1>
+                <p class="carausel-data">
+                  <!-- IT department stands out with a remarkable 100% placement record, thanks to a rigorous three-tier evaluation process. The dedicated placement department plays a pivotal role in guiding students from diverse academic backgrounds, including BCA, BBA, BCom, BSc, and Biology, through the challenging levels of assessment. The comprehensive support system ensures that each student successfully clears the three stages, securing a promising placement in the field of IT. This achievement underscores the college's commitment to fostering career growth and opportunities for students in the ever-evolving IT landscape -->
+                  This program caters to 12th-grade graduates aspiring to launch
+                  their global careers in technology and IT services. Tailored
+                  to provide comprehensive skills and knowledge, it serves as a
+                  bridge for students entering the dynamic realm of technology,
+                  preparing them for diverse opportunities within the
+                  ever-evolving global IT industry. With a focus on practical
+                  applications and a global perspective, the program equips
+                  students to thrive in the competitive and innovative landscape
+                  of technology and IT services.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template ngbSlide>
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="data d-inline-block">
+                <h1 class="fw-bold text-green fs-2">MEG</h1>
+                <p class="carausel-data">
+                  <!-- Management Excellence group (MEG) department is a hub of dynamic activities, hosting regular workshops that enhance students' practical skills. Soft skill classes, including impactful presentations, complement the academic curriculum, ensuring holistic development. The department integrates engaging activities alongside studies, fostering a well-rounded educational experience. Moreover, students benefit from exclusive placement opportunities, with partnerships extending to prestigious banks, companies, and public welfare organizations. This comprehensive approach reflects the department's commitment to shaping versatile and employable graduates ready for diverse professional challenges -->
+                  Level 1 of the advanced Year-1 career program focuses on
+                  foundational learning, guiding students on essential skills in
+                  the management field. At Level 2, the emphasis is on
+                  overcoming fears, fostering resilience, and addressing
+                  concerns related to pursuing a management career. Finally,
+                  Level 3 encourages a hands-on approach, promoting the
+                  philosophy of "Learn, Apply, and Achieve" as students gain
+                  practical experience and confidence in their management
+                  journey.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template ngbSlide>
+        <div class="container">
+          <div class="row">
+            <div class="col">
+              <div class="data d-inline-block w-100">
+                <h1 class="fw-bold text-green fs-2">BEG</h1>
+                <p class="carausel-data">
+                  <!-- Biotech Excellence Group (BEG) is a dynamic platform that prioritizes practical learning over theoretical approaches. BEG offers live hands-on sessions, providing students with immersive experiences in biotechnology. The group emphasizes continuous assessment through weekly tests, fostering a robust understanding of the subject. Alongside, students refine their presentation skills through regular sessions. BEG not only focuses on academic excellence but also ensures promising placement opportunities, making it a cornerstone for comprehensive biotech education and career development -->
+                  Choosing between joining a job in the medical field or
+                  pursuing an advanced PG in a specialized field depends on your
+                  career goals and personal preferences. If you're passionate
+                  about hands-on experience and immediate application of your
+                  skills, joining a job in healthcare, eye care, pharma, or food
+                  & nutrition can provide valuable real-world experience. On the
+                  other hand, opting for an advanced PG in a specialized field
+                  offers an opportunity for in-depth knowledge, research, and
+                  potential career advancements in a specific area. Consider
+                  your long-term career objectives and weigh the benefits of
+                  both options before making a decision
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-carousel>
+  </div>
+
+  <div class="main-cards1 my-3 ms-4">
+    <div class="row">
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <a routerLink="/iteg">
+          <div class="card my-card1">
+             <p class="active-notice1"> <span class="counting me-1">  {{itegCount}}</span> <span class="text-count">Active Notices</span></p>
+
+            <img src="assets\img\iteglogo.png" class="m-auto mt-5 w-50" alt="Image 1" />
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-center fs-5 fw-bold mb-3"><span style="color: #000000d1;">
+                  Information Technology Excellence Group <br />
+                </span>
+                <span class="tag_line"> "Strategic IT Solutions, Always"</span>
+
+              </p>
+  
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <a routerLink="/meg">
+
+          <div class="card my-card1 text-center">
+          
+            <p class="active-notice1"> <span class="counting me-1">  {{megCount}}</span> <span class="text-count">Active Notices</span></p>
+
+   
+          
+            <img src="assets\img\meglogo.png" class="m-auto mt-5 w-50" alt="Image 2" />
+            <div class="card-body mt-3 ">
+              <p class="card-text text-center fs-5 fw-bold"><span style="color: #000000d1;">
+                  Management Excellence Group<br />
+                </span>
+                <span class="tag_line ">"Guiding Success, Inspiring Excellence"</span>
+              </p>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="col-lg-4 col-md-4 col-sm-12">
+        <a routerLink="/beg">
+
+          <div class="card my-card1 text-center text-center">
+           
+            <p class="active-notice1"> <span class="counting me-1">  {{begCount}}</span> <span class="text-count">Active Notices</span></p>
+
+           
+            <img src="assets\img\beglogo.png" class="m-auto mt-5 w-50" alt="Image 3" />
+            <div class="card-body mt-0 card-data1">
+              <p class="card-text text-center fs-5 fw-bold"><span style="color: #000000d1;">
+                  Bio Excellence Group<br>
+                </span>
+                <span class="tag_line">"Bioscience Breakthroughs, Lifelong Impact"</span>
+              </p>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+  <div class="mt-3 second">
+    <div class="row">
+
+      <div class="col-lg-6 col-md-12 col-sm-12">
+        <a routerLink="/account">
+
+          <div class="card mb-3 border-0 base-card p-4">
+            <div class="row g-0">
+              <div class="col-md-7">
+                <div class="card-body">
+                  <div class="active-notice1"> <span class="counting me-1">  {{accountCount}}</span> <span class="text-count">Active Notices</span> </div>
+
+                  <h5 class="card-title fw-bold text-green mt-4"> Account</h5>
+                  <p class="card-text">
+                    The Account Department at Sant Singaji College adeptly manages all financial aspects, including
+                    college funds, scholarships, and overall financial operations, ensuring a streamlined and efficient
+                    administration.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-5 text-center">
+                <img src="assets/account2.png" class="img-fluid rounded-start" alt="..." style="height: 200px" />
+              </div>
+
+            </div>
+          </div>
+        </a>
+
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 secondCartegory">
+        <a >
+
+          <div class="card mb-3 border-0 base-card p-4">
+            <div class="row g-0">
+              <div class="col-md-5 text-center">
+                <img src="assets\event.png" class="img-fluid rounded-start" alt="..." style="height: 200px" />
+              </div>
+              <div class="col-md-7">
+                <div class="card-body">
+                  <!-- <button class="active-notice"> Active Notice : {{ category.notice_count }}</button> -->
+                  <h5 class="card-title fw-bold text-green mt-4"> Events</h5>
+                  <p class="card-text">
+                    Ssism College celebrates every event with enthusiasm,
+                    hosting a variety of competitions to engage and uplift the
+                    student community, fostering a vibrant and inclusive campus
+                    culture
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 secondCartegory">
+        <a >
+
+          <div class="card mb-3 border-0 base-card p-4" >
+            <div class="row g-0">
+              <div class="col-md-7">
+                <div class="card-body">
+                  <!-- <div class="active-notice1"> <span class="counting me-1">  {{ category.notice_count }}</span> <span class="text-count">Active Notices</span> </div> -->
+                  <h5 class="card-title fw-bold text-green">Sports</h5>
+                  <p class="card-text">
+                    The last two days of the week are dedicated to sports,
+                    providing students with opportunities to compete at district
+                    and national levels, fostering a culture of fitness and
+                    healthy competition
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-5 text-center">
+                <img src="assets\chess.png" class="img-fluid rounded-start" alt="..." style="height: 200px" />
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+      <div class="col-lg-6 col-md-12 col-sm-12 secondCartegory">
+        <a>
+
+          <div class="card mb-3 border-0 base-card p-4" >
+            <div class="row g-0">
+              <div class="col-md-5 text-center">
+                <img src="assets/Guest.png" class="img-fluid rounded-start" alt="..." style="height: 200px" />
+              </div>
+              <div class="col-md-7">
+                <div class="card-body">
+                  <!-- <div class="active-notice1"> <span class="counting me-1">  {{ category.notice_count }}</span> <span class="text-count">Active Notices</span> </div> -->
+                  <h5 class="card-title fw-bold text-green">Guest</h5>
+                  <p class="card-text">
+
+
+                    "Step into a world of knowledge and camaraderie at Sant Singaji College. Where guests are embraced
+                    with warmth, and learning becomes an unforgettable journey of shared experiences and growth."
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  
+</div>
+
+ <div [class.open]="isSidebarOpen" class="d-flex flex-column pb-5 menubar px-3">
+  <div ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-pills flex-column" orientation="vertical">
+    <br />
+    <ng-container ngbNavItem="">
+      <a class="p-2 rounded-5 bttn menu btn text-blue" (click)="toggleSidebar()">
+
+         <img src="assets\toggle.png" alt="" width="20px" n />
+      </a>
+    </ng-container>
+    <br /><br />
+    <ng-container ngbNavItem="">
+      <a routerLink="/main"><button ngbNavLink class="fw-bold p-2 rounded-5 bttn">
+          <img src="assets\icons3\home.png" alt="" width="20px" ngbTooltip="Dashboard" placement="right" />
+          <span class="ms-2 text-white">Dashboard</span>
+        </button></a>
+    </ng-container>
+    <br />
+
+    <ng-container ngbNavItem="">
+      <a routerLink="/all-notice">
+        <button ngbNavLink class="fw-bold p-2  rounded-5 bttn">
+          <img src="assets\icons3\postNotice.png" alt="" width="20px" class="rounded-5" ngbTooltip="All Announcements"
+            placement="right" />
+          <span class="ms-2 text-white">All Announcements</span>
+        </button></a>
+    </ng-container>
+    <br />
+    <ng-container *ngIf="(role === 'SuperAdmin' || role === 'Admin') && IsAuthenticate" ngbNavItem="">
+      <a routerLink='/createNotice'>
+        <button ngbNavLink class="fw-bold p-2 rounded-5 bttn">
+          <img src="assets\icons3\allAnnoucement.png" alt="" class="rounded-5" width="20px"
+            ngbTooltip="Post Announcements" placement="right" /><span class="ms-2 text-white">Post Announcements</span>
+        </button></a>
+      <br />
+    </ng-container>
+    <ng-container *ngIf="role === 'SuperAdmin' && IsAuthenticate" ngbNavItem="">
+      <a routerLink="/superadmin">
+        <button ngbNavLink class="fw-bold p-2 rounded-5 bttn ">
+          <img src="assets\icons3\addAdmin.png" alt="USER" class="rounded-5" width="20px" ngbTooltip="Add Admin"
+            placement="right" /><span class="ms-2 text-white">Add Admin</span>
+        </button></a>
+      <br />
+    </ng-container>
+      
+    <ng-container ngbNavItem="">
+      <a routerLink="/staticboard">
+        <button ngbNavLink class="fw-bold p-2 rounded-5 bttn">
+          <img
+            src="assets\icons3\board.png"
+            alt=""
+            width="20px"
+            class="rounded-5"
+            ngbTooltip="Live Board"
+            placement="right"
+          />
+          <span class="ms-2 text-white">Live Board</span>
+        </button></a
+      >
+    </ng-container>
+    <br>
+
+    <ng-template #loggedOut>
+      <a>
+        <button ngbNavLink class="fw-bold p-2 mt-5 rounded-5 bttn login" (click)="login()">
+          <img src="assets\icons3\login.png" alt="" class="rounded-5" width="20px" ngbTooltip="Login"
+            placement="right" /><span class="ms-2 text-white">Login</span>
+        </button></a>
+    </ng-template>
+
+    <div *ngIf="IsAuthenticate; else loggedOut">
+      <a>
+        <button ngbNavLink class="fw-bold p-2 w-100 mt-5 rounded-5 bttn logout" (click)="logout()">
+          <img src="assets\icons3\login.png" alt="" class="rounded-5" width="20px" ngbTooltip="Logout"
+            placement="right" /><span class="ms-2 text-white">Logout</span>
+        </button></a>
+
+      <div [ngbNavOutlet]="nav" class="ms-4"></div>
+    </div>
+  </div>
+</div> 
+<router-outlet></router-outlet>
+</ng-container>
+  
+
+<!-- SuperAdmin and Admin Dashboar -->
+<ng-template #userDash>
+  <div class="main-container" >
+    <div class="container-fluid ms-s ms-3" >
+    <div class="row">
+        <ng-container *ngIf="showSkeleton">
+          <div class="col col-md-8 col-lg-9 col-sm-12">
+            <div class="row">
+              <div class="col-lg-12 col-md-12 col-sm-12 mb-4 skeleton-box" style="width: 100%;height: 200px;"></div>
+              <div class="col-lg-12 col-md-12 col-sm-12 mb-4 skeleton-box" style="width: 100%;height: 350px;"></div>
+              <div class="col-lg-12 col-md-12 col-sm-12 mb-4 skeleton-box" style="width: 100%;height: 100px;"></div>
+            </div>
+          </div>
+          <div class="col col-md-4 col-lg-3 col-sm-12" style="width: 23%;height: 300px;margin-left: 22px;">
+          <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 mb-4 skeleton-box" style="width: 100%;height: 400px;"></div>
+            <div class="col-lg-12 col-md-12 col-sm-12 mb-4 skeleton-box" style="width: 100%;height: 300px;"></div>
+          </div>
+        </div>
+        </ng-container>
+
+       <div class="col col-md-12 col-lg-9 col-sm-12" [ngClass]="!showSkeleton?'visibility-show':'visibility-hid'"> 
+        <div class="row ">
+          <div class="col-lg-12 col-md-12 col-sm-12 mb-4">
+            
+            <div class="card my-card main-card">
+              <div class="card-body mt-0 text-center">
+                <div class="container-fluid">
+                <div class="row">
+                  <div class="col-lg-8 col-md-8 col-sm-12 main-card-body " >
+                    <h5 class="d-5 mt-3">Welcome to Digital Board</h5>
+                    <p class="text-dark main-card-text">
+                      A digital board is a dynamic platform that translates complex data into actionable insights, fostering swift decision-making through a user-friendly interface. It seamlessly integrates with diverse data sources, ensuring comprehensive views with robust security measures. Continuously evolving based on user feedback, it remains at the forefront of data analytics and decision support
+                    </p>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 " >
+                    <img src="assets/dashboardImg1.png" alt="" class="img-fluid w-75" >
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <div class="row  categorycontainer">
+          <div class="col-md-12 col-lg-12 col-sm-12 ">
+            <h5 style="color: #4B49AC;" class="ms-2">  Last 7 Days Analysis</h5>
+            <ng-container>
+              <div id="chartdiv" ></div>
+            </ng-container>
+          </div>
+          </div>
+    <div class="row m-row">
+    <div class="col  col-sm-12 col-lg-12 col-md-12 ">
+      <div class="row ">
+      <div class="main-cards my-3">
+      <div class="col col-md-12 col-lg-12 col-sm-12 justify-content-center">
+        <div class="row" >
+          <h5 style="color: #4B49AC;">  All Departments</h5>
+        <div class="col-md-6 col-lg-3 col-sm-12">
+          <div  ngbTooltip="Click Here" placement="bottom">
+            <a routerLink="/iteg" >
+              <div class="card deparmentCard  text-center mt-2 itegdeparment">
+                <div class="card-body m-auto mt-3 mb-5"  >
+                  
+                    <div class="card-body m-auto mt-3 mb-5 fs-6">
+                      ITEG 
+                      <p class="card-text"> Active Notices : {{itegCount}}</p>
+                  <!-- {{department.departmentName.toUpperCase()}} <br>
+                  <p class="card-text"> Active Notices : {{department.notice_count}}</p>   -->
+                </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class=" col-md-6 col-lg-3 col-sm-12">
+          <div  ngbTooltip="Click Here" placement="bottom">
+            <a routerLink="/meg" >
+              <div class="card  deparmentCard text-center mt-2 megdeparment" >
+                <div class="card-body m-auto mt-3 mb-3 fs-6">
+                  MEG
+                  <p class="card-text"> Active Notices : {{megCount}}</p>
+                  <!-- {{department.departmentName.toUpperCase()}} <br>
+                  <p class="card-text"> Active Notices : {{department.notice_count}}</p>   -->
+                </div>
+                
+              </div>
+            </a>
+ 
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 col-sm-12">
+          <div  ngbTooltip="Click Here" placement="bottom">
+            <a routerLink="/beg" >
+          
+              <div class="card  deparmentCard  text-center mt-2 begdeparment" >
+                <div class="card-body m-auto mt-3 mb-3 fs-6">
+                  
+                  <!-- {{department.departmentName.toUpperCase()}} <br>
+                  <p class="card-text"> Active Notices : {{department.notice_count}}</p>    
+                           -->
+                           BEG
+                           <p class="card-text"> Active Notices : {{begCount}}</p>
+              </div>
+            
+              </div>
+            </a>
+ 
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 col-sm-12">
+          <div ngbTooltip="Click Here" placement="bottom">
+            <a routerLink="/account" >
+              <div class="card deparmentCard text-center mt-2 Accountdeparment" >
+                 
+                  <div class="card-body m-auto mt-3 mb-3 fs-6">
+                    Account
+                    <p class="card-text"> Active Notices : {{accountCount}}</p>
+                    <!-- {{department.departmentName.toUpperCase()}} <br>
+                   <p class="card-text"> Active Notices : {{department.notice_count}}</p> -->
+                </div>              
+              
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+        </div>
+    </div>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="col col-md-12 col-lg-3 col-sm-12 " [ngClass]="!showSkeleton?'visibility-show':'visibility-hid'">
+      <div class="col  col-lg-12 col-md-12 col-sm-12  " *ngIf="role=== 'SuperAdmin'">
+        <div class="col-lg-12 col-md-12 col-sm-12 ">
+            <div class="card pipechart w-100" >
+              <div class="card-body ">
+                <h5  style="color:#4B49AC; text-align: left !important; " class=" ">Statistics by Department </h5><br>
+                <div id="pieChartDiv" > 
+                  <div id="inner">
+
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="col col-md-12 col-lg-12 col-sm-12 mt-3"  [ngClass]="!showSkeleton?'visibility-show':'visibility-hid'">
+        <h5 style="color: #4B49AC;" class="categoryh5">Categories</h5>
+        <ng-container *ngIf="role === 'SuperAdmin';  else admins " >
+        
+       <div class="col col-md-12 col-lg-12 col-sm-12 categoryCard mt-3 mb-0" >
+        <div   class="col-lg-12 col-md-12 col-sm-12 mb-3  innercategorycard" >
+        <a>
+          <div class="card border-0 ">
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">Sports</p>
+               <button class="active-notice"> Active Notice {{ sports }}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-3 innercategorycard"   >
+        <a>
+          <div class="card  border-0 " >
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+             
+              Events </p> 
+              <button class="active-notice"> Active Notice {{ events }}</button>
+            
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-3 innercategorycard"   >
+        <a>
+          <div class="card  border-0 " >
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+             
+              Guest</p> <button class="active-notice"> Active Notice {{ guest }}</button>
+            
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0" >
+            <div class="card-body m-auto  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+                Document</p> <button class="active-notice"> Active Notice {{document}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Placement </p> <button class="active-notice"> Active Notice {{placement}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Enrollment_Form</p> <button class="active-notice"> Active Notice {{enrollment}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+            
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Scholarship </p> <button class="active-notice"> Active Notice {{scholarship}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+                NOC</p> <button class="active-notice"> Active Notice {{noc}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Certificates </p> <button class="active-notice"> Active Notice {{certificate}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Exam </p> <button class="active-notice"> Active Notice {{exam}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Result </p> <button class="active-notice"> Active Notice {{result}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Attendance </p> <button class="active-notice"> Active Notice {{attendance}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Interview </p> <button class="active-notice"> Active Notice {{interview}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Holiday </p> <button class="active-notice"> Active Notice {{holiday}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Other Notices </p> <button class="active-notice"> Active Notice {{other}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+  
+     
+      </div>
+        </ng-container>
+        <ng-template #admins>
+      <div class="col col-md-12 col-lg-12 col-sm-12 categoryCardAdmin mt-3 mb-0"  *ngIf="noticeData && this.role === 'Admin' "  >
+        <div   class="col-lg-12 col-md-12 col-sm-12 mb-3  innercategorycard" >
+        <a>
+          <div class="card border-0 ">
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">Sports</p> <button class="active-notice"> Active Notice {{sports}}</button>
+             
+            </div>
+          </div>
+        </a>
+      </div>
+    
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-3 innercategorycard"   >
+        <a>
+          <div class="card  border-0 " >
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+             
+              Events </p> <button class="active-notice"> Active Notice {{events}}</button>
+            
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-3 innercategorycard"   >
+        <a>
+          <div class="card  border-0 " >
+            <div class="card-body mt-0  text-center">
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+             
+              Guest </p> <button class="active-notice"> Active Notice {{guest}}</button>
+            
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0" >
+            <div class="card-body m-auto  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+                Document</p> <button class="active-notice"> Active Notice {{document}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Placement </p> <button class="active-notice"> Active Notice {{placement }}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Enrollment_Form</p> <button class="active-notice"> Active Notice {{enrollment }}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+            
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Scholarship </p> <button class="active-notice"> Active Notice {{scholarship }}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+                NOC</p> <button class="active-notice"> Active Notice {{noc }}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Certificates </p> <button class="active-notice"> Active Notice {{certificate}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Exam </p> <button class="active-notice"> Active Notice {{exam}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Result </p> <button class="active-notice"> Active Notice {{result}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Attendance </p> <button class="active-notice"> Active Notice {{attendance}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Interview </p> <button class="active-notice"> Active Notice {{interview}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Holiday </p> <button class="active-notice"> Active Notice {{holiday}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-12 col-md-12 col-sm-12 mb-4 innercategorycard"  >
+        <a>
+          <div class="card  border-0">
+            <div class="card-body mt-0  text-center">
+             
+              <p class="card-text text-right ms-7 fs-6 fw-bold mt-4">
+               Other Notices </p> <button class="active-notice"> Active Notice {{other}}</button>
+   
+            </div>
+          </div>
+        </a>
+      </div>
+ 
+      </div>
+      
+        </ng-template>
+       </div>
+       
+      </div>
+    </div>
+  </div>
+    
+    <div [class.open]="isSidebarOpen" class="d-flex flex-column pb-5 menubar px-3 activeOption">
+      <div ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-pills flex-column" orientation="vertical">
+        <br />
+        <ng-container ngbNavItem="">
+          <a class="p-2 rounded-5 bttn menu btn text-blue" (click)="toggleSidebar()">
+    
+            <img src="assets\icon.png" alt="" width="20px" ngbTooltip="Open Menubar" placement="right" />
+            
+          </a>
+        </ng-container>
+        <br /><br />
+        <ng-container ngbNavItem="">
+          <a routerLink="/main"><button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+              <img src="assets\icons3\home.png" alt="" width="20px" ngbTooltip="Dashboard" placement="right" />
+              <span class="ms-2 text-white">Dashboard</span>
+            </button></a>
+        </ng-container>
+        <br />
+    
+        <ng-container ngbNavItem="">
+          <a routerLink="/all-notice">
+            <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+              <img src="assets\icons3\postNotice.png" alt="" width="20px" class="rounded-5" ngbTooltip="All Announcements"
+                placement="right" />
+              <span class="ms-2 text-white">All Announcements</span>
+            </button></a>
+        </ng-container>
+        <br />
+        <ng-container *ngIf="(role === 'SuperAdmin' || role === 'Admin') && IsAuthenticate" ngbNavItem="">
+          <a routerLink='/createNotice'>
+            <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+              <img src="assets\icons3\allAnnoucement.png" alt="" class="rounded-5" width="20px"
+                ngbTooltip="Post Announcements" placement="right" /><span class="ms-2 text-white">Post Announcements</span>
+            </button></a>
+          <br />
+        </ng-container>
+        <ng-container *ngIf="role === 'SuperAdmin' && IsAuthenticate" ngbNavItem="">
+          <a routerLink="/superadmin">
+            <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn ">
+              <img src="assets\icons3\addAdmin.png" alt="USER" class="rounded-5" width="20px" ngbTooltip="Add Admin"
+                placement="right" /><span class="ms-2 text-white">Add Admin</span>
+            </button></a>
+          <br />
+        </ng-container>
+    
+        <ng-container ngbNavItem="">
+          <a routerLink="/staticboard">
+            <button ngbNavLink class="fw-bold p-2 w-100 rounded-5 bttn">
+              <img src="assets\icons3\board.png" alt="" width="20px" class="rounded-5" ngbTooltip="Live Board"
+                placement="right" />
+              <span class="ms-2 text-white">Live Board</span>
+            </button></a>
+        </ng-container>
+        <br>
+    
+        <ng-template #loggedOut>
+          <a>
+            <button ngbNavLink class="fw-bold p-2 w-100 mt-5 rounded-5 bttn login" (click)="login()">
+              <img src="assets\icons3\login.png" alt="" class="rounded-5" width="20px" ngbTooltip="Login"
+                placement="right" /><span class="ms-2 text-white">Login</span>
+            </button></a>
+        </ng-template>
+    
+        <div *ngIf="IsAuthenticate; else loggedOut">
+          <a>
+            <button ngbNavLink class="fw-bold p-2 w-100 mt-5 rounded-5 bttn logout" (click)="logout()">
+              <img src="assets\icons3\login.png" alt="" class="rounded-5" width="20px" ngbTooltip="Logout"
+                placement="right" /><span class="ms-2 text-white">Logout</span>
+            </button></a>
+    
+          <div [ngbNavOutlet]="nav" class="ms-4"></div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  <router-outlet></router-outlet>
+</ng-template>
+</div>
+<button class="btn full-screen-btn  Set-time" (click)="openFullscreen(content)"  *ngIf="role==='SuperAdmin'">Set Timer</button>
+<ng-template #content let-modal>
+	
+	<div class="modal-body p-4 editModal">
+    <app-spinner [show]="showSpinner"></app-spinner>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+	
+        <div class="container-fluid ">
+   <div class="row">
+    <div class="col-lg-5 col-md-5 col-sm-12">
+                  <div class="column-cards">
+                    <h5 class="text-blue fw-bold">Set Duration For these Notices</h5>
+                    <div class="column-cards1">
+                <div class="row bg"  *ngFor="let card of noticesData">
+                     <div class="card12">
+                     <button ngbTooltip="Set Timer" placement="left" class="timer" (click)="openEditNotice(card)"><img src="assets/timer.png" alt="" ></button> 
+                      <h5 class="title mt-2" > {{ card.noticeTitle | truncate:5 }} </h5>
+                      <p *ngIf="card.description" class="description custom_table_ "  [innerHTML]="convertHtml(card.description ,100)"></p>
+                    </div>
+                </div>
+              </div>
+                  </div>
+             
+
+            </div>
+            
+            <div class="col-lg-7 col-md-7 col-sm-12">
+              <div class="column-form " >
+              <img src="assets/vectorTime.png" alt="" width="500px" *ngIf="showUpdate">
+
+              <div class="updateF" *ngIf="showUpdate1">
+                <h3 class=" fs-5 text-blue fw-bold">Update Notice</h3>
+
+    
+                <form [formGroup]="modalForm">
+          
+                  <div class=" form-group col-12">
+                    <label for="title" class="form-label">Title: </label><br>
+                    <input type="text" class="form-control p-2 mb-1" id="title" formControlName="title"
+                      placeholder="Notice Title" readonly />
+          
+                  </div><br>
+          
+          
+                  <div *ngIf="modalForm.value.description" class=" form-group col-12">
+                    <label for="description" class="form-label">Description: </label><br>
+                   <div class="ckeditor">
+                      <ng-container *ngIf="isPlainText(modalForm.value.description); else ckeditorTemplate" >
+                        <textarea class="form-control p-2 mb-1 bg1" id="description" [rows]="7" formControlName="description" readonly></textarea>
+                      </ng-container>
+                  
+                      <ng-template #ckeditorTemplate>
+                        <ckeditor [disabled]="true" formControlName="description" [config]="editorConfig" [editor]="Editor" class="editor"></ckeditor>
+                      </ng-template>
+                
+          </div>
+                  </div><br>
+                  <div class="row">
+                    <div class="form-group col-lg-6 col-md-6 col-sm-12">
+                      <label for="category" class="form-label">Category: </label><br>
+                      <ng-container>
+                        <select class="form-select p-2 bg1" aria-label="Select Category" id="category" name="" id="" disabled>
+                          <option value="Sports">Sports</option>
+                          <option value="Event"> Events</option>
+                          <option value="Guest">Guest</option>
+                          <option value="Interview">Interview</option>
+                          <option value="Placement">Placement</option>
+                          <option value="Certificate">Certificate</option>
+                          <option value="Attendance">Attendance</option>
+                          <option value="Holiday">Holiday</option>
+                          <option value="Exam">Exam</option>
+                          <option value="Result">Result</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </ng-container>
+          
+          
+                      <ng-template>
+                        <select class="form-select p-2 bg1" aria-label="Select Category" id="category" name="" id="" disabled>
+                          <option value="Scholarship">Scholarship</option>
+                          <option value="Document">Documents Related Notice</option>
+                          <option value="Noc">NOC</option>
+                          <option value="Enrollment_Form">Enrollment_Form</option>
+                        </select>
+                      </ng-template>
+                    </div>
+          
+          
+          
+          
+                    <div class=" form-group col-lg-6 col-md-6 col-sm-12">
+                      <label for="start" class="form-label">Start Date:</label>
+                      <!--<span class="text-danger"
+                                     style="font-size: 1.4em; position: relative; top: 4px;">*</span></label><br> --> 
+                      <input type="datetime-local" class="form-control p-2 mb-1" id="start" formControlName="startDate" placeholder="" readonly/>
+          
+                    </div><br>
+                    <div class=" form-group col-lg-6 col-md-6 col-sm-12">
+                      <label for="end" class="form-label">End Date:
+                        <!-- <span class="text-danger" style="font-size: 1.4em; position: relative; top: 4px;">*</span> -->
+                      </label><br>
+                      <input type="datetime-local" class="form-control p-2 mb-1" id="end" formControlName="endDate" placeholder="" readonly />
+          
+                    </div><br>
+                    <div class=" form-group col-lg-6 col-md-6 col-sm-12">
+                      <label for="timerDropdown" class="form-label" >Select Timer:</label>
+                      <select id="timerDropdown"  class="form-select p-2" formControlName="timeDuration">
+                        <option value=2000>2 seconds</option>
+                        <option value=5000>5 seconds</option>
+                        <option value=10000>10 seconds</option>
+                        <option value=15000>15 seconds</option>
+                        <option value=20000>20 seconds</option>
+                        <option value=30000>30 seconds</option>
+                        <!-- <option value=40000>40 seconds</option>
+                        <option value=50000>50 seconds</option>
+                        <option value=100000>1 minutes</option> -->
+                       
+                      </select>
+                    </div>
+                   
+                  
+                  </div>
+                </form>
+          <div class="btns1">
+                <button type="button" class="b1 bg-transparent px-3" (click)="cancel()">Cancel</button>
+                 
+                <button type="button" class="b2 ms-3 px-3" (click)="UpdateNotice()">Update</button>
+              </div>
+              </div>
+              </div>
+              </div>
+          </div>
+        </div>
+      
+  </div>
+  </ng-template>
+
+    
+<router-outlet></router-outlet>
