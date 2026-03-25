@@ -11,73 +11,99 @@
       <button class="border-0 back"><fa-icon [icon]="faArrowLeft"></fa-icon></button>
     </a>
 
+    <header class="page-header mb-3"> 
+      <div class="page-header-main">
+        <h1>Digital Notice Board</h1>
+        <p>Live announcements and important updates for students and staff</p>
+      </div>
+      <div class="stats-row">
+        <span class="stat-chip">{{ noticesData.length || 0 }} Live</span>
+        <span class="stat-chip">{{ noticesData1.length || 0 }} Important</span>
+      </div>
+    </header>
+
     <section class="hero-wrap" [attr.data-interval]="carouselInterval">
-      <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false">
-        <ng-template ngbSlide *ngFor="let card of noticesData">
-          <article class="hero-slide" [style.background-image]="getBackgroundImage(card.noticeBackground)">
-            <div class="hero-overlay"></div>
+      <ng-container *ngIf="noticesData.length; else noLiveNotices">
+        <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false">
+          <ng-template ngbSlide *ngFor="let card of noticesData">
+            <article class="hero-slide" [style.background-image]="getBackgroundImage(card.noticeBackground)">
+              <div class="hero-overlay"></div>
 
-            <div class="hero-content row g-4 align-items-center">
-              <div
-                *ngIf="card.images_url.length !== 0"
-                [ngClass]="card.images_url.length > 0 ? (!card.description ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12 m-auto') : 'd-none'"
-                class="d-flex justify-content-center align-items-center"
-              >
-                <div class="hero-media-frame">
-                  <ngb-carousel [interval]="3000" [pauseOnHover]="false">
-                    <ng-template ngbSlide *ngFor="let image of card.images_url">
-                      <img [src]="image" class="hero-media img-fluid" alt="Notice media" />
+              <div class="hero-content row g-4 align-items-center">
+                <div
+                  *ngIf="card.images_url.length !== 0"
+                  class="hero-media-col col-lg-6 col-md-10 col-sm-12 m-auto d-flex justify-content-center align-items-center"
+                >
+                  <div class="hero-media-frame">
+                    <ngb-carousel [interval]="3000" [pauseOnHover]="false" [showNavigationArrows]="false" [showNavigationIndicators]="false">
+                      <ng-template ngbSlide *ngFor="let image of card.images_url">
+                        <img [src]="image" class="hero-media img-fluid" alt="Notice media" />
+                      </ng-template>
+                    </ngb-carousel>
+                  </div>
+                </div>
+
+                <div
+                  *ngIf="card.noticeTitle || card.description"
+                  class="hero-text-col d-flex justify-content-center align-items-center"
+                  [ngClass]="card.images_url.length !== 0 ? 'col-lg-6 col-md-10 col-sm-12 m-auto' : 'col-lg-8 m-auto col-sm-12'"
+                >
+                  <div class="hero-copy rounded-3">
+                    <p class="hero-kicker">Live Campus Update</p>
+                    <h2 class="hero-title">{{ card.noticeTitle | truncate: 7 }}</h2>
+                    <p *ngIf="card.description; else titleOnlyHint" class="hero-description custom_table_" [innerHTML]="convertHtml(card.description, 800)"></p>
+                    <ng-template #titleOnlyHint>
+                      <p class="hero-description muted-copy">Details are not available for this notice yet.</p>
                     </ng-template>
-                  </ngb-carousel>
+                  </div>
                 </div>
               </div>
+            </article>
+          </ng-template>
+        </ngb-carousel>
+      </ng-container>
 
-              <div
-                *ngIf="card.description"
-                class="d-flex justify-content-center align-items-center"
-                [ngClass]="card.images_url.length !== 0 ? 'col-lg-6 col-md-10 col-sm-12 m-auto' : 'col-lg-8 m-auto col-sm-12'"
-              >
-                <div class="hero-copy rounded-3">
-                  <p class="hero-kicker">Live Campus Update</p>
-                  <h2 class="hero-title">{{ card.noticeTitle | truncate: 7 }}</h2>
-                  <p class="hero-description custom_table_" [innerHTML]="convertHtml(card.description, 800)"></p>
-                </div>
-              </div>
-            </div>
-          </article>
-        </ng-template>
-      </ngb-carousel>
+      <ng-template #noLiveNotices>
+        <div class="empty-state">
+          <h4>No live notices right now</h4>
+          <p>New announcements will appear here automatically.</p>
+        </div>
+      </ng-template>
     </section>
 
     <section class="notice-grid-wrap mt-3 px-2 px-md-0">
-      <div class="notice-grid-header">
-        <h3>Important Notices</h3>
-        <p>Quick highlights from departments and administration</p>
-      </div>
+      <ng-container *ngIf="noticesData1.length; else noImportantNotices">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">
+          <div class="col" *ngFor="let card1 of noticesData1">
+            <article class="notice-card position-relative" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
+              <div class="notice-card-overlay"></div>
+              <span class="notice-pill">Important</span>
 
-      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">
-        <div class="col" *ngFor="let card1 of noticesData1">
-          <article class="notice-card position-relative" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
-            <div class="notice-card-overlay"></div>
-            <span class="notice-pill">Important</span>
-
-            <div class="card-body position-relative p-4" *ngIf="card1.description; else imageOnlyCard">
-              <h4 class="notice-card-title">{{ card1.noticeTitle | truncate: 6 }}</h4>
-              <p class="notice-card-description custom_table_" [innerHTML]="convertHtml1(card1.description, 300)"></p>
-            </div>
-
-            <ng-template #imageOnlyCard>
-              <div class="hero-media-frame compact-frame position-relative">
-                <ngb-carousel [pauseOnHover]="false">
-                  <ng-template ngbSlide *ngFor="let base64Image of card1.images_url">
-                    <img [src]="base64Image" alt="Notice media" class="grid-media" />
-                  </ng-template>
-                </ngb-carousel>
+              <div class="card-body position-relative p-4" *ngIf="card1.description; else imageOnlyCard">
+                <h4 class="notice-card-title">{{ card1.noticeTitle | truncate: 6 }}</h4>
+                <p class="notice-card-description custom_table_" [innerHTML]="convertHtml1(card1.description, 300)"></p>
               </div>
-            </ng-template>
-          </article>
+ 
+              <ng-template #imageOnlyCard>
+                <div class="hero-media-frame compact-frame position-relative">
+                  <ngb-carousel [pauseOnHover]="false" [showNavigationArrows]="false" [showNavigationIndicators]="false">
+                    <ng-template ngbSlide *ngFor="let base64Image of card1.images_url">
+                      <img [src]="base64Image" alt="Notice media" class="grid-media" />
+                    </ng-template>
+                  </ngb-carousel>
+                </div>
+              </ng-template>
+            </article>
+          </div>
         </div>
-      </div>
+      </ng-container>
+
+      <ng-template #noImportantNotices>
+        <div class="empty-state compact">
+          <h4>No important notices available</h4>
+          <p>This section updates when new important notices are published.</p>
+        </div>
+      </ng-template>
     </section>
   </div>
-</section>
+</section> 
