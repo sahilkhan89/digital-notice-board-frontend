@@ -1,83 +1,83 @@
 
-  <div *ngIf="showDiv" class="data-fetching d-flex justify-content-center align-items-center position-absolute top-0 start-0 z-2">
-    <h3 class="animate-charcter">Data Fetching...</h3>
-   </div> 
+<section class="notice-page">
+  <div *ngIf="showDiv" class="data-fetching d-flex justify-content-center align-items-center position-fixed top-0 start-0 z-3">
+    <h3 class="animate-charcter">Loading Notice Board...</h3>
+  </div>
 
+  <div class="page-noise"></div>
 
-   <div class="container-fluid pt-3 position-absolute start-0">
-    <!-- <button class="btn theme-btn" (click)="toggleTheme()">Change Theme</button> -->
+  <div class="container-fluid notice-shell pt-3 pb-4">
+    <a routerLink="/landing" class="back-link" aria-label="Back to landing page">
+      <button class="border-0 back"><fa-icon [icon]="faArrowLeft"></fa-icon></button>
+    </a>
 
-       <div class="row" >
-        <div class="col">
-          <div class="container-fluid ">
-            <a routerLink="/landing"><button class=" border-0  back "><fa-icon [icon]="faArrowLeft"></fa-icon></button></a>
+    <section class="hero-wrap" [attr.data-interval]="carouselInterval">
+      <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false">
+        <ng-template ngbSlide *ngFor="let card of noticesData">
+          <article class="hero-slide" [style.background-image]="getBackgroundImage(card.noticeBackground)">
+            <div class="hero-overlay"></div>
 
-            <div class="main-carausel one rounded-3" [attr.data-interval]="carouselInterval" >
-              <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false">
-                  <ng-template ngbSlide *ngFor="let card of noticesData">
-                  <div class="row bg "  [style.background-image]="getBackgroundImage(card.noticeBackground)">
-                    <div *ngIf="card.images_url.length!==0" [ngClass]="card.images_url.length>0 ? (!card.description ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12 m-auto pt-2'):'d-none'" class="d-flex justify-content-center align-items-center" >
-                    
-                      <div class="slider-img" >
-                        <div class="image-container">
-                          <div class="main-carausel m-auto" >
-                            <ngb-carousel [interval]="3000" [pauseOnHover]="false">
-                              <ng-template ngbSlide *ngFor="let image of card.images_url" >
-                                
-                               <img [src]="image" class="cara-img img-fluid">
-                              </ng-template>
-                           
-                        
-                            </ngb-carousel>
-                          </div>
-                        </div>
-                      </div>
-                     
-                  
-                    </div>
-                    <div *ngIf="card.description" class=" d-flex justify-content-center align-items-center" [ngClass]="card.images_url.length!==0 ? 'col-lg-6 col-md-10 col-sm-12 m-auto':'col-lg-8 m-auto col-sm-12'">
-                      <div class="rounded-3 px-5">
-                        <h3 class=" fs-3 fw-bold text-center mt-2" [style.color]="Color2"> {{ card.noticeTitle | truncate:5 }} </h3>
-                        <p class=" text-justify d-data fw-bold custom_table_  description" [style.color]="Color"  [innerHTML]="convertHtml(card.description ,800)"></p>
-                      </div>
-                    </div>
-</div>
-                  </ng-template>
-              </ngb-carousel>
-                            </div>
-          </div>
-        </div>
-      </div>
-      <!-- <h2 class="text-blue fw-bold important mt-3">Important Notices</h2> -->
-      <div class="row row-cols-1 row-cols-md-3 mt-2 px-2">
-       <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let card1 of noticesData1">
-         <div class="card position-relative" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
-           <img src="https://img.freepik.com/premium-vector/important-message-banner-badge-important-with-exclamation-mark_349999-1137.jpg" class="img-im" alt="">
-           <div class="card-body p-4" *ngIf="card1.description; else img">
-             <h5 class="card-title fw-bold mt-3 fs-5" [style.color]="Color">{{card1.noticeTitle | truncate:5}}</h5>
-             <!-- <p class="im-notice" [style.color]="Color2">Important Notice</p> -->
-             <p class="custom_table_  description" [innerHTML]="convertHtml1(card1.description, 270)" [style.color]="Color"></p>
-           </div>
-           <ng-template #img>
-            <div class="slider-img" >
-              <div class="image-container mt-0">
-                <div class="main-carausel m-auto" >
-                  <ngb-carousel [pauseOnHover]="false">
-                    <ng-template ngbSlide *ngFor="let base64Image of card1.images_url">
-                      <div class="picsum-img-wrapper p-4">
-                        <img [src]="base64Image" alt="Random first slide" class=" imgg " />
-                      </div>
+            <div class="hero-content row g-4 align-items-center">
+              <div
+                *ngIf="card.images_url.length !== 0"
+                [ngClass]="card.images_url.length > 0 ? (!card.description ? 'col-12' : 'col-lg-6 col-md-8 col-sm-12 m-auto') : 'd-none'"
+                class="d-flex justify-content-center align-items-center"
+              >
+                <div class="hero-media-frame">
+                  <ngb-carousel [interval]="3000" [pauseOnHover]="false">
+                    <ng-template ngbSlide *ngFor="let image of card.images_url">
+                      <img [src]="image" class="hero-media img-fluid" alt="Notice media" />
                     </ng-template>
-                      
                   </ngb-carousel>
                 </div>
               </div>
+
+              <div
+                *ngIf="card.description"
+                class="d-flex justify-content-center align-items-center"
+                [ngClass]="card.images_url.length !== 0 ? 'col-lg-6 col-md-10 col-sm-12 m-auto' : 'col-lg-8 m-auto col-sm-12'"
+              >
+                <div class="hero-copy rounded-3">
+                  <p class="hero-kicker">Live Campus Update</p>
+                  <h2 class="hero-title">{{ card.noticeTitle | truncate: 7 }}</h2>
+                  <p class="hero-description custom_table_" [innerHTML]="convertHtml(card.description, 800)"></p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </ng-template>
+      </ngb-carousel>
+    </section>
+
+    <section class="notice-grid-wrap mt-3 px-2 px-md-0">
+      <div class="notice-grid-header">
+        <h3>Important Notices</h3>
+        <p>Quick highlights from departments and administration</p>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">
+        <div class="col" *ngFor="let card1 of noticesData1">
+          <article class="notice-card position-relative" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
+            <div class="notice-card-overlay"></div>
+            <span class="notice-pill">Important</span>
+
+            <div class="card-body position-relative p-4" *ngIf="card1.description; else imageOnlyCard">
+              <h4 class="notice-card-title">{{ card1.noticeTitle | truncate: 6 }}</h4>
+              <p class="notice-card-description custom_table_" [innerHTML]="convertHtml1(card1.description, 300)"></p>
             </div>
 
-           </ng-template>
-         </div>
-       </div>
-    
+            <ng-template #imageOnlyCard>
+              <div class="hero-media-frame compact-frame position-relative">
+                <ngb-carousel [pauseOnHover]="false">
+                  <ng-template ngbSlide *ngFor="let base64Image of card1.images_url">
+                    <img [src]="base64Image" alt="Notice media" class="grid-media" />
+                  </ng-template>
+                </ngb-carousel>
+              </div>
+            </ng-template>
+          </article>
+        </div>
+      </div>
+    </section>
   </div>
-          </div>
-        
+</section>
