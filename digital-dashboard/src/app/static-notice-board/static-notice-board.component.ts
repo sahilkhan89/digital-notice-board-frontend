@@ -109,9 +109,27 @@ getBackgroundImage(imageId: string): string {
   const lightImage = lightArray.find(item => item.id === imageId);
 
   const backgroundImageUrl = darkImage ? darkImage.img : (lightImage ? lightImage.img : '');
-this.Color =imageId && darkArray.some(item => item.id === imageId) ? 'white' : 'black';
- this.Color2 = imageId && darkArray.some(item => item.id === imageId) ? 'white' : '#4B49AC';
+  this.Color = imageId && darkArray.some(item => item.id === imageId) ? 'white' : 'black';
+  this.Color2 = imageId && darkArray.some(item => item.id === imageId) ? 'white' : '#4B49AC';
+  
+  // Return safe CSS value, use 'none' if no background image is found
+  if (!backgroundImageUrl) {
+    return 'none';
+  }
   return `url('${backgroundImageUrl}')`;
+}
+
+getSafeImageUrl(imageUrl: string | undefined): string {
+  // Return safe image URL with fallback for invalid or missing URLs
+  if (!imageUrl || typeof imageUrl !== 'string') {
+    return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYWFhIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Ob3QgQXZhaWxhYmxlPC90ZXh0Pjwvc3ZnPg==';
+  }
+  return imageUrl;
+}
+
+onImageError(event: any): void {
+  // Handle broken images by setting fallback placeholder
+  event.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYWFhIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Ob3QgQXZhaWxhYmxlPC90ZXh0Pjwvc3ZnPg==';
 }
 
 // noticesData1: any[] = [

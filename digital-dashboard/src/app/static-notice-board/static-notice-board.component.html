@@ -1,99 +1,129 @@
-
 <section class="notice-page">
   <div *ngIf="showDiv" class="data-fetching d-flex justify-content-center align-items-center position-fixed top-0 start-0 z-3">
     <h3 class="animate-charcter">Loading Notice Board...</h3>
   </div>
 
-  <div class="page-noise"></div>
+  <div class="board-backdrop"></div>
 
   <div class="container-fluid notice-shell pt-3 pb-4">
     <a routerLink="/landing" class="back-link" aria-label="Back to landing page">
       <button class="border-0 back"><fa-icon [icon]="faArrowLeft"></fa-icon></button>
-    </a>
+    </a> 
 
-    <header class="page-header mb-3"> 
-      <div class="page-header-main">
+    <header class="board-header">
+      <div class="board-heading">
         <h1>Digital Notice Board</h1>
-        <p>Live announcements and important updates for students and staff</p>
+        <p>Live announcements, urgent circulars, and department updates in one place.</p>
       </div>
-      <div class="stats-row">
-        <span class="stat-chip">{{ noticesData.length || 0 }} Live</span>
-        <span class="stat-chip">{{ noticesData1.length || 0 }} Important</span>
+
+      <div class="board-stats">
+        <span class="stat-chip"><strong>{{ noticesData.length || 0 }}</strong> Live</span>
+        <span class="stat-chip"><strong>{{ noticesData1.length || 0 }}</strong> Important</span>
       </div>
     </header>
 
-    <section class="hero-wrap" [attr.data-interval]="carouselInterval">
-      <ng-container *ngIf="noticesData.length; else noLiveNotices">
-        <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false">
-          <ng-template ngbSlide *ngFor="let card of noticesData">
-            <article class="hero-slide" [style.background-image]="getBackgroundImage(card.noticeBackground)">
-              <div class="hero-overlay"></div>
-
-              <div class="hero-content row g-4 align-items-center">
-                <div
-                  *ngIf="card.images_url.length !== 0"
-                  class="hero-media-col col-lg-6 col-md-10 col-sm-12 m-auto d-flex justify-content-center align-items-center"
-                >
-                  <div class="hero-media-frame">
-                    <ngb-carousel [interval]="3000" [pauseOnHover]="false" [showNavigationArrows]="false" [showNavigationIndicators]="false">
-                      <ng-template ngbSlide *ngFor="let image of card.images_url">
-                        <img [src]="image" class="hero-media img-fluid" alt="Notice media" />
-                      </ng-template>
-                    </ngb-carousel>
-                  </div>
-                </div>
-
-                <div
-                  *ngIf="card.noticeTitle || card.description"
-                  class="hero-text-col d-flex justify-content-center align-items-center"
-                  [ngClass]="card.images_url.length !== 0 ? 'col-lg-6 col-md-10 col-sm-12 m-auto' : 'col-lg-8 m-auto col-sm-12'"
-                >
-                  <div class="hero-copy rounded-3">
-                    <p class="hero-kicker">Live Campus Update</p>
-                    <h2 class="hero-title">{{ card.noticeTitle | truncate: 7 }}</h2>
-                    <p *ngIf="card.description; else titleOnlyHint" class="hero-description custom_table_" [innerHTML]="convertHtml(card.description, 800)"></p>
-                    <ng-template #titleOnlyHint>
-                      <p class="hero-description muted-copy">Details are not available for this notice yet.</p>
-                    </ng-template>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </ng-template>
-        </ngb-carousel>
-      </ng-container>
-
-      <ng-template #noLiveNotices>
-        <div class="empty-state">
-          <h4>No live notices right now</h4>
-          <p>New announcements will appear here automatically.</p>
+    <section class="digital-wall">
+      <section class="wall-feature">
+        <div class="panel-title-row">
+          <h2>Live Broadcast</h2>
+          <span class="pulse-dot">On Air</span>
         </div>
-      </ng-template>
+
+        <ng-container *ngIf="noticesData.length; else noLiveNotices">
+          <ngb-carousel [interval]="carouselInterval" (slide)="onSlideChange($event)" [pauseOnHover]="false" class="feature-carousel">
+            <ng-template ngbSlide *ngFor="let card of noticesData">
+              <article class="feature-slide" [style.background-image]="getBackgroundImage(card.noticeBackground)">
+                <div class="feature-overlay"></div>
+
+                <div class="feature-grid row g-3 align-items-stretch">
+                  <div *ngIf="card.images_url.length !== 0" class="col-lg-6 col-md-12 d-flex align-items-center">
+                    <div class="media-shell">
+                      <ngb-carousel [interval]="3000" [pauseOnHover]="false" [showNavigationArrows]="false" [showNavigationIndicators]="false">
+                        <ng-template ngbSlide *ngFor="let image of card.images_url">
+                          <img [src]="getSafeImageUrl(image)" class="feature-media img-fluid" alt="Notice media" (error)="onImageError($event)" />
+                        </ng-template>
+                      </ngb-carousel> 
+                    </div>
+                  </div>
+
+                  <div
+                    *ngIf="card.noticeTitle || card.description"
+                    [ngClass]="card.images_url.length !== 0 ? 'col-lg-6 col-md-12' : 'col-12'"
+                    class="d-flex align-items-center"
+                  >
+                    <div class="content-shell w-100">
+                      <p class="content-kicker">Campus Announcement</p>
+                      <h3 class="content-title">{{ card.noticeTitle | truncate: 7 }}</h3>
+                      <p *ngIf="card.description; else noDescription" class="content-description custom_table_" [innerHTML]="convertHtml(card.description, 900)"></p>
+                      <ng-template #noDescription>
+                        <p class="content-description muted-copy">Details are not available for this notice yet.</p>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </ng-template>
+          </ngb-carousel>
+        </ng-container>
+
+        <ng-template #noLiveNotices>
+          <div class="empty-state">
+            <h4>No live notices right now</h4>
+            <p>New announcements will appear here automatically.</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <aside class="wall-side">
+        <div class="panel-title-row">
+          <h2>Quick Board</h2>
+        </div>
+
+        <ng-container *ngIf="noticesData1.length; else noQuickBoard">
+          <article class="quick-card" *ngFor="let quick of noticesData1 | slice:0:5" [style.background-image]="getBackgroundImage(quick.noticeBackground)">
+            <div class="quick-overlay"></div>
+            <div class="quick-content">
+              <h4>{{ quick.noticeTitle | truncate: 4 }}</h4>
+              <p *ngIf="quick.description; else imageNotice" [innerHTML]="convertHtml1(quick.description, 120)"></p>
+              <ng-template #imageNotice>
+                <p>Image based notice. Open to view full details.</p>
+              </ng-template>
+            </div>
+          </article>
+        </ng-container>
+
+        <ng-template #noQuickBoard>
+          <div class="empty-state compact">
+            <h4>No quick notices</h4>
+            <p>Important updates will appear here.</p>
+          </div>
+        </ng-template>
+      </aside>
     </section>
 
-    <section class="notice-grid-wrap mt-3 px-2 px-md-0">
-      <div class="notice-grid-header">
-        <h3>Important Notices</h3>
-        <p>Department alerts, circulars, and urgent announcements</p>
+    <section class="notice-stream mt-3">
+      <div class="stream-header">
+        <h2>Important Notices</h2>
+        <p>Department alerts, circulars, and high-priority updates.</p>
       </div>
 
       <ng-container *ngIf="noticesData1.length; else noImportantNotices">
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4">
           <div class="col" *ngFor="let card1 of noticesData1">
-            <article class="notice-card position-relative" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
-              <div class="notice-card-overlay"></div>
+            <article class="stream-card" [style.background-image]="getBackgroundImage(card1.noticeBackground)">
+              <div class="stream-overlay"></div>
               <span class="notice-pill">Important</span>
 
-              <div class="card-body position-relative p-4" *ngIf="card1.description; else imageOnlyCard">
-                <h4 class="notice-card-title">{{ card1.noticeTitle | truncate: 6 }}</h4>
-                <p class="notice-card-description custom_table_" [innerHTML]="convertHtml1(card1.description, 300)"></p>
+              <div class="card-body p-4 position-relative" *ngIf="card1.description; else imageOnlyCard">
+                <h4 class="stream-title">{{ card1.noticeTitle | truncate: 6 }}</h4>
+                <p class="stream-description custom_table_" [innerHTML]="convertHtml1(card1.description, 300)"></p>
               </div>
- 
+
               <ng-template #imageOnlyCard>
-                <div class="hero-media-frame compact-frame position-relative">
+                <div class="media-shell compact-shell position-relative">
                   <ngb-carousel [pauseOnHover]="false" [showNavigationArrows]="false" [showNavigationIndicators]="false">
                     <ng-template ngbSlide *ngFor="let base64Image of card1.images_url">
-                      <img [src]="base64Image" alt="Notice media" class="grid-media" />
+                      <img [src]="getSafeImageUrl(base64Image)" alt="Notice media" class="stream-media" (error)="onImageError($event)" />
                     </ng-template>
                   </ngb-carousel>
                 </div>
@@ -108,7 +138,7 @@
           <h4>No important notices available</h4>
           <p>This section updates when new important notices are published.</p>
         </div>
-      </ng-template>
+      </ng-template> 
     </section>
   </div>
-</section> 
+</section>
