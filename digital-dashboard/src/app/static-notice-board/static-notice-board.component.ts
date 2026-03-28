@@ -42,6 +42,8 @@ Array: any;
   index: number = 1;
   count: number = 0;
   // allImages: any;
+  isDarkMode: boolean = localStorage.getItem('darkMode') === 'true';
+  trendingNotices: any[] = [];
 constructor(private http:HttpClient,private sanitizer:DomSanitizer, private auth:AuthService , private announcement: AnnouncementService) {
     
 }
@@ -130,6 +132,20 @@ getSafeImageUrl(imageUrl: string | undefined): string {
 onImageError(event: any): void {
   // Handle broken images by setting fallback placeholder
   event.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYWFhIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Ob3QgQXZhaWxhYmxlPC90ZXh0Pjwvc3ZnPg==';
+}
+
+toggleDarkMode(): void {
+  this.isDarkMode = !this.isDarkMode;
+  localStorage.setItem('darkMode', this.isDarkMode.toString());
+  document.body.classList.toggle('dark-mode', this.isDarkMode);
+}
+
+getTrendingNotices(): any[] {
+  // Get top 3 notices - combine all notices and sort by views/relevance
+  const allNotices = [...this.noticesData, ...this.noticesData1];
+  return allNotices
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 3);
 }
 
 // noticesData1: any[] = [
